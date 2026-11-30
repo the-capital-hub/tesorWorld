@@ -1,0 +1,539 @@
+
+/* ==========================================
+   TESOR WORLD | WHY CHOOSE US
+   Theme: Modern Royal Fusion
+========================================== */
+
+.tw-why-section {
+  --why-ivory: #f8f2e7;
+  --why-gold: #bd8424;
+  --why-light-gold: #e5bd70;
+  --why-dark: #29190f;
+  --why-text: #504438;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 65px 0;
+  background:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(223, 188, 130, 0.13),
+      transparent 40%
+    ),
+    var(--why-ivory);
+}
+
+.tw-why-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1500px;
+  min-height: 620px;
+  margin: 0 auto;
+  padding: 0 4%;
+  display: grid;
+  grid-template-columns: 0.88fr 1.35fr;
+  align-items: center;
+  gap: 45px;
+}
+
+/* ==========================================
+   LEFT IMAGE
+========================================== */
+
+.tw-why-visual {
+  position: relative;
+  min-width: 0;
+  padding: 0 16px 20px 0;
+}
+
+.tw-why-image-frame {
+  position: relative;
+  width: 100%;
+  height: 590px;
+  overflow: hidden;
+  border-radius: 4px 85px 4px 4px;
+  background: #e4d4bb;
+  box-shadow: 0 15px 35px rgba(48, 31, 16, 0.14);
+}
+
+.tw-why-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s ease;
+}
+
+.tw-why-visual:hover .tw-why-image-frame img {
+  transform: scale(1.045);
+}
+
+.tw-why-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 40%,
+    rgba(29, 18, 10, 0.12) 60%,
+    rgba(29, 18, 10, 0.82) 100%
+  );
+}
+
+/* Image caption */
+
+.tw-why-image-caption {
+  position: absolute;
+  left: 27px;
+  right: 20px;
+  bottom: 35px;
+  color: #fffaf1;
+}
+
+.tw-why-image-caption > span {
+  display: block;
+  margin-bottom: 13px;
+  color: var(--why-light-gold);
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.tw-why-image-caption h3 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(25px, 2.4vw, 36px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Decorative image frame */
+
+.tw-why-image-border {
+  position: absolute;
+  z-index: -1;
+  top: 18px;
+  right: 0;
+  width: 76%;
+  height: 86%;
+  border: 1px solid var(--why-gold);
+  border-radius: 4px 85px 4px 4px;
+  pointer-events: none;
+}
+
+.tw-why-image-number {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 19px;
+  color: #fff5e5;
+  background: var(--why-dark);
+  border: 1px solid var(--why-gold);
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.tw-why-image-number span:first-child {
+  color: var(--why-light-gold);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18px;
+}
+
+.tw-why-image-number i {
+  width: 25px;
+  height: 1px;
+  background: var(--why-gold);
+}
+
+/* ==========================================
+   RIGHT CONTENT
+========================================== */
+
+.tw-why-content {
+  min-width: 0;
+}
+
+.tw-why-heading {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.tw-why-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 17px;
+  color: #453426;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.tw-why-eyebrow span {
+  width: 37px;
+  height: 1px;
+  background: var(--why-gold);
+}
+
+/* Heading */
+
+.tw-why-heading h2 {
+  margin: 0 0 16px;
+  color: var(--why-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(39px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.tw-why-heading h2 span {
+  display: inline;
+  margin-left: 12px;
+  color: #ad771e;
+  font-style: italic;
+}
+
+.tw-why-heading > p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--why-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Heading ornament */
+
+.tw-why-ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 220px;
+  margin: 18px auto 0;
+  color: var(--why-gold);
+}
+
+.tw-why-ornament span {
+  flex: 1;
+  height: 1px;
+  background: var(--why-gold);
+}
+
+.tw-why-ornament i {
+  font-size: 23px;
+  font-style: normal;
+}
+
+/* ==========================================
+   BENEFIT CARDS
+========================================== */
+
+.tw-why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tw-why-card {
+  min-width: 0;
+  min-height: 137px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 15px;
+  background: rgba(255, 251, 243, 0.78);
+  border: 1px solid #c99a4c;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(62, 41, 18, 0.035);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tw-why-card:hover {
+  transform: translateY(-4px);
+  background: #fffdf9;
+  box-shadow: 0 12px 24px rgba(62, 41, 18, 0.09);
+}
+
+/* Icon box */
+
+.tw-why-icon-box {
+  flex-shrink: 0;
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a36c17;
+  background: linear-gradient(
+    135deg,
+    #f8e9c9,
+    #f4dfb3
+  );
+  border-radius: 25px;
+  font-size: 39px;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tw-why-card:hover .tw-why-icon-box {
+  color: #fff8e8;
+  background: #a87525;
+  transform: rotate(-4deg);
+}
+
+/* Card content */
+
+.tw-why-card-content {
+  min-width: 0;
+}
+
+.tw-why-card-content h3 {
+  margin: 0 0 7px;
+  color: #2c1a0f;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tw-why-card-content p {
+  margin: 0;
+  color: #5f554b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ==========================================
+   BOTANICAL DECORATION
+========================================== */
+
+.tw-why-decoration {
+  position: absolute;
+  z-index: 0;
+  width: 175px;
+  height: 250px;
+  opacity: 0.15;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 260'%3E%3Cg fill='none' stroke='%23bd8424' stroke-width='1.4'%3E%3Cpath d='M10 250 Q100 130 160 5'/%3E%3Cpath d='M35 215 Q-5 190 12 160 Q45 174 35 215Z'/%3E%3Cpath d='M65 170 Q120 165 125 125 Q82 128 65 170Z'/%3E%3Cpath d='M90 125 Q40 95 65 60 Q100 83 90 125Z'/%3E%3Cpath d='M125 75 Q165 70 165 35 Q135 40 125 75Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.tw-why-decoration-top {
+  top: 0;
+  right: -35px;
+}
+
+.tw-why-decoration-bottom {
+  bottom: -50px;
+  right: 10%;
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .tw-why-container {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 27px;
+    padding: 0 3%;
+  }
+
+  .tw-why-image-frame {
+    height: 550px;
+  }
+
+  .tw-why-card {
+    min-height: 125px;
+    gap: 11px;
+    padding: 13px 10px;
+  }
+
+  .tw-why-icon-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    font-size: 31px;
+  }
+
+  .tw-why-card-content h3 {
+    font-size: 16px;
+  }
+
+  .tw-why-card-content p {
+    font-size: 12px;
+  }
+
+  .tw-why-heading h2 {
+    font-size: 42px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .tw-why-section {
+    padding: 45px 0 55px;
+  }
+
+  .tw-why-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 18px;
+  }
+
+  .tw-why-visual {
+    padding: 0 10px 15px 0;
+  }
+
+  .tw-why-image-frame {
+    height: 340px;
+    border-radius: 4px 55px 4px 4px;
+  }
+
+  .tw-why-image-border {
+    border-radius: 4px 55px 4px 4px;
+  }
+
+  .tw-why-image-caption {
+    left: 18px;
+    bottom: 25px;
+  }
+
+  .tw-why-image-caption h3 {
+    font-size: 26px;
+  }
+
+  .tw-why-image-caption > span {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .tw-why-image-number {
+    padding: 9px 13px;
+  }
+
+  .tw-why-heading {
+    margin-bottom: 23px;
+  }
+
+  .tw-why-eyebrow {
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .tw-why-eyebrow span {
+    width: 20px;
+  }
+
+  .tw-why-heading h2 {
+    font-size: clamp(36px, 9vw, 45px);
+    line-height: 1.18;
+  }
+
+  .tw-why-heading h2 span {
+    display: block;
+    margin: 3px 0 0;
+  }
+
+  .tw-why-heading > p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .tw-why-ornament {
+    width: 170px;
+    margin-top: 13px;
+  }
+
+  .tw-why-grid {
+    gap: 10px;
+  }
+
+  .tw-why-card {
+    min-height: 132px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  .tw-why-icon-box {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    font-size: 23px;
+  }
+
+  .tw-why-card-content h3 {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .tw-why-card-content p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .tw-why-decoration {
+    width: 95px;
+    height: 145px;
+    opacity: 0.08;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .tw-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tw-why-card {
+    min-height: 90px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .tw-why-card-content h3 {
+    font-size: 15px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-why-image-frame img,
+  .tw-why-card,
+  .tw-why-icon-box {
+    transition: none;
+  }
+}

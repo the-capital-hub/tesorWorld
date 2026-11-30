@@ -1,0 +1,461 @@
+
+/* ===================================
+   TESOR WORLD AI ASSISTANT
+=================================== */
+
+.tw-ai-assistant {
+  --ai-black: #111111;
+  --ai-gold: #D4AF37;
+  --ai-ivory: #F7F4EE;
+  --ai-walnut: #594638;
+
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 9999;
+  font-family: var(--font-body, "Manrope", sans-serif);
+}
+
+/* Floating Button */
+
+.tw-ai-floating-btn {
+  position: relative;
+  width: 65px;
+  height: 65px;
+  border: 1px solid var(--ai-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ai-black);
+  color: var(--ai-gold);
+  font-size: 28px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.22);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.tw-ai-floating-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: var(--ai-gold);
+  color: var(--ai-black);
+}
+
+.tw-ai-pulse {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--ai-gold);
+  border-radius: 50%;
+  animation: twAiPulse 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes twAiPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.tw-ai-tooltip {
+  position: absolute;
+  right: 78px;
+  padding: 10px 15px;
+  background: var(--ai-black);
+  color: var(--ai-gold);
+  border: 1px solid var(--ai-gold);
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: all 0.3s ease;
+}
+
+.tw-ai-floating-btn:hover .tw-ai-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Chat Window */
+
+.tw-ai-window {
+  width: 380px;
+  height: 570px;
+  max-height: calc(100dvh - 45px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ai-ivory);
+  border: 1px solid var(--ai-gold);
+  border-radius: 14px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.22);
+  animation: twAiOpen 0.3s ease;
+}
+
+@keyframes twAiOpen {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tw-ai-minimized {
+  height: auto;
+}
+
+/* Header */
+
+.tw-ai-header {
+  min-height: 83px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--ai-black);
+  border-bottom: 2px solid var(--ai-gold);
+  color: white;
+}
+
+.tw-ai-header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tw-ai-avatar {
+  position: relative;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--ai-gold);
+  border-radius: 50%;
+  color: var(--ai-gold);
+  font-size: 23px;
+}
+
+.tw-ai-online {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  right: 0;
+  bottom: 1px;
+  border-radius: 50%;
+  background: #66B88A;
+  border: 2px solid var(--ai-black);
+}
+
+.tw-ai-header-info h3 {
+  color: var(--ai-gold);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.tw-ai-header-info p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: #D6D0C5;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.tw-ai-header-info p span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #66B88A;
+}
+
+.tw-ai-header-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.tw-ai-header-actions button {
+  width: 31px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--ai-gold);
+  border-radius: 4px;
+  font-size: 19px;
+  transition: all 0.2s ease;
+}
+
+.tw-ai-header-actions button:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+/* Chat Body */
+
+.tw-ai-body {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.tw-ai-date {
+  display: flex;
+  justify-content: center;
+}
+
+.tw-ai-date span {
+  color: #968B78;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.tw-ai-message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 95%;
+}
+
+.user-row {
+  align-self: flex-end;
+}
+
+.ai-row {
+  align-self: flex-start;
+}
+
+.tw-ai-small-avatar {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ai-black);
+  border: 1px solid var(--ai-gold);
+  border-radius: 50%;
+  color: var(--ai-gold);
+  font-size: 14px;
+}
+
+.tw-ai-message {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.bot-message {
+  background: white;
+  border: 1px solid #E7DFD1;
+  border-bottom-left-radius: 3px;
+  color: #3E3830;
+}
+
+.user-message {
+  background: var(--ai-black);
+  border: 1px solid var(--ai-gold);
+  border-bottom-right-radius: 3px;
+  color: white;
+}
+
+/* Suggestions */
+
+.tw-ai-suggestions {
+  margin-top: 5px;
+  padding-left: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tw-ai-suggestions p {
+  margin-bottom: 3px;
+  color: var(--ai-walnut);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.tw-ai-suggestions button {
+  min-height: 43px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #E4D8C5;
+  border-radius: 6px;
+  color: var(--ai-black);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.tw-ai-suggestions button:hover {
+  border-color: var(--ai-gold);
+  background: #F1E8D5;
+}
+
+.tw-ai-suggestions button svg {
+  flex-shrink: 0;
+  color: #A27A25;
+}
+
+/* Input Footer */
+
+.tw-ai-footer {
+  padding: 12px 14px 14px;
+  background: white;
+  border-top: 1px solid #E4D8C5;
+}
+
+.tw-ai-input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  border: 1px solid #DCD3C5;
+  border-radius: 7px;
+  background: var(--ai-ivory);
+}
+
+.tw-ai-input-box input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ai-black);
+  font-size: 13px;
+}
+
+.tw-ai-input-box button {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: var(--ai-black);
+  color: var(--ai-gold);
+  font-size: 18px;
+  transition: all 0.2s ease;
+}
+
+.tw-ai-input-box button:hover:not(:disabled) {
+  background: var(--ai-gold);
+  color: var(--ai-black);
+}
+
+.tw-ai-input-box button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tw-ai-footer-note {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: var(--ai-walnut);
+  font-size: 12px;
+}
+
+.tw-ai-footer-note svg {
+  color: #A47B29;
+}
+
+.tw-ai-demo-note {
+  margin-top: 5px;
+  text-align: center;
+  color: #8A8378;
+  font-size: 12px;
+}
+
+/* Scrollbar */
+
+.tw-ai-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tw-ai-body::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 10px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .tw-ai-assistant {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .tw-ai-floating-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 25px;
+  }
+
+  .tw-ai-window {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+    height: min(580px, calc(100dvh - 20px));
+    max-height: calc(100dvh - 20px);
+    border-radius: 12px;
+  }
+
+  .tw-ai-header {
+    min-height: 76px;
+  }
+
+  .tw-ai-body {
+    padding: 17px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-ai-floating-btn,
+  .tw-ai-pulse,
+  .tw-ai-window {
+    animation: none;
+    transition: none;
+  }
+}

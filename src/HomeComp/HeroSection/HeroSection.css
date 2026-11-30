@@ -1,0 +1,541 @@
+
+/* ================================
+   TESOR WORLD LUXURY EDITORIAL HERO
+================================ */
+
+.tesor-hero {
+  --tesor-black: #17100c;
+  --tesor-brown: #24150f;
+  --tesor-gold: #c49a45;
+  --tesor-light-gold: #edc66c;
+  --tesor-ivory: #f8f2e7;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--tesor-black);
+  color: #fff;
+}
+
+/* Background carousel */
+
+.tesor-hero-images {
+  position: absolute;
+  inset: 0 0 112px;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.tesor-hero-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.1s ease,
+    transform 7s ease;
+}
+
+.tesor-hero-image.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Full image overlay */
+
+.tesor-hero-overlay {
+  position: absolute;
+  inset: 0 0 112px;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(19, 12, 8, 0.94) 0%,
+      rgba(19, 12, 8, 0.82) 30%,
+      rgba(19, 12, 8, 0.57) 48%,
+      rgba(19, 12, 8, 0.15) 72%,
+      rgba(19, 12, 8, 0.08) 100%
+    );
+}
+
+/* Subtle decorative background */
+
+.tesor-hero-decoration {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 38%;
+  height: calc(100% - 112px);
+  pointer-events: none;
+  opacity: 0.13;
+  background-image:
+    radial-gradient(
+      ellipse at 10% 20%,
+      rgba(196, 154, 69, 0.3),
+      transparent 55%
+    );
+}
+
+/* Main content */
+
+.tesor-hero-container {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 680px;
+  margin: 0 auto;
+  padding: 50px 8%;
+  display: flex;
+  align-items: center;
+}
+
+.tesor-hero-content {
+  width: 100%;
+  max-width: 650px;
+  animation: tesorHeroEnter 0.8s ease both;
+}
+
+@keyframes tesorHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Eyebrow */
+
+.tesor-hero-eyebrow {
+  display: block;
+  color: #f3e8d6;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* Gold ornament */
+
+.tesor-ornament {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 330px;
+  margin-bottom: 24px;
+  color: var(--tesor-light-gold);
+}
+
+.tesor-ornament span {
+  width: 45%;
+  height: 1px;
+  background: var(--tesor-gold);
+}
+
+.tesor-ornament i {
+  font-size: 23px;
+  font-style: normal;
+  line-height: 1;
+}
+
+/* Heading */
+
+.tesor-hero-content h1 {
+  margin: 0 0 23px;
+  color: #fffaf1;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(44px, 5.2vw, 74px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.tesor-hero-content h1 span {
+  display: block;
+  color: var(--tesor-light-gold);
+  font-style: italic;
+}
+
+/* Description */
+
+.tesor-hero-content > p {
+  max-width: 580px;
+  margin: 0 0 30px;
+  color: #f0e9df;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* Buttons */
+
+.tesor-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.tesor-hero-actions a {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 25px;
+  text-decoration: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.tesor-btn-primary {
+  color: #1b140d;
+  background: linear-gradient(
+    110deg,
+    #f0c96f,
+    #d8a644
+  );
+  border: 1px solid #edc66c;
+}
+
+.tesor-btn-primary:hover {
+  background: #f8d98e;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(196, 154, 69, 0.22);
+}
+
+.tesor-btn-secondary {
+  color: #fff;
+  background: rgba(20, 12, 8, 0.3);
+  border: 1px solid var(--tesor-light-gold);
+}
+
+.tesor-btn-secondary:hover {
+  color: #1b140d;
+  background: var(--tesor-light-gold);
+}
+
+/* Discover link */
+
+.tesor-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 24px;
+  color: #f3eadc;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.tesor-story-link:hover {
+  color: var(--tesor-light-gold);
+}
+
+.tesor-play-icon {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tesor-light-gold);
+  border: 1px solid var(--tesor-gold);
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+/* Carousel arrows */
+
+.tesor-carousel-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 46%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #fff;
+  background: rgba(15, 10, 7, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tesor-carousel-arrow:hover {
+  color: #1b140d;
+  background: var(--tesor-light-gold);
+  border-color: var(--tesor-light-gold);
+}
+
+.tesor-carousel-prev {
+  left: 22px;
+}
+
+.tesor-carousel-next {
+  right: 22px;
+}
+
+/* Carousel indicators */
+
+.tesor-carousel-indicators {
+  position: absolute;
+  z-index: 3;
+  bottom: 137px;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.tesor-indicator {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tesor-indicator.active {
+  background: var(--tesor-light-gold);
+  border-color: var(--tesor-light-gold);
+  transform: scale(1.12);
+}
+
+/* Bottom feature strip */
+
+.tesor-feature-strip {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  padding: 16px 4%;
+  background: var(--tesor-ivory);
+  color: #21190f;
+}
+
+.tesor-feature-item {
+  min-width: 0;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 5px 16px;
+  border-right: 1px solid #d8b66f;
+}
+
+.tesor-feature-item:last-child {
+  border-right: none;
+}
+
+.tesor-feature-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: #bd8424;
+  font-size: 37px;
+}
+
+.tesor-feature-info h3 {
+  margin: 0 0 6px;
+  color: #21190f;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tesor-feature-info p {
+  margin: 0;
+  color: #655a4d;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .tesor-hero-container {
+    min-height: 620px;
+    padding: 45px 7%;
+  }
+
+  .tesor-hero-content {
+    max-width: 590px;
+  }
+
+  .tesor-hero-content h1 {
+    font-size: 58px;
+  }
+
+  .tesor-feature-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+    padding: 20px 4%;
+  }
+
+  .tesor-feature-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .tesor-carousel-indicators {
+    right: 8%;
+    bottom: 155px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .tesor-hero-images {
+    inset: 0 0 185px;
+  }
+
+  .tesor-hero-overlay {
+    inset: 0 0 185px;
+    background: linear-gradient(
+      90deg,
+      rgba(19, 12, 8, 0.93) 0%,
+      rgba(19, 12, 8, 0.82) 65%,
+      rgba(19, 12, 8, 0.45) 100%
+    );
+  }
+
+  .tesor-hero-container {
+    min-height: 590px;
+    padding: 45px 24px 105px;
+    align-items: center;
+  }
+
+  .tesor-hero-content {
+    max-width: 100%;
+  }
+
+  .tesor-hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+  }
+
+  .tesor-ornament {
+    width: 240px;
+    margin-bottom: 20px;
+  }
+
+  .tesor-hero-content h1 {
+    font-size: clamp(37px, 10vw, 49px);
+    line-height: 1.16;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+
+  .tesor-hero-content > p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 23px;
+  }
+
+  .tesor-hero-actions {
+    gap: 10px;
+  }
+
+  .tesor-hero-actions a {
+    min-height: 46px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+
+  .tesor-story-link {
+    margin-top: 20px;
+    font-size: 12px;
+  }
+
+  .tesor-play-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tesor-carousel-arrow {
+    top: auto;
+    bottom: 201px;
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .tesor-carousel-prev {
+    left: 17px;
+  }
+
+  .tesor-carousel-next {
+    right: 17px;
+  }
+
+  .tesor-carousel-indicators {
+    bottom: 214px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .tesor-feature-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+    padding: 17px 8px;
+  }
+
+  .tesor-feature-item {
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 7px 8px;
+    border: none;
+  }
+
+  .tesor-feature-icon {
+    font-size: 27px;
+  }
+
+  .tesor-feature-info h3 {
+    font-size: 12px;
+  }
+
+  .tesor-feature-info p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .tesor-hero-image,
+  .tesor-hero-content,
+  .tesor-hero-actions a {
+    animation: none;
+    transition: none;
+  }
+}

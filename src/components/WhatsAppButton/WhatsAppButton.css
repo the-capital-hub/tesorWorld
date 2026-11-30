@@ -1,0 +1,119 @@
+
+/* =================================
+   TESOR WORLD WHATSAPP BUTTON
+================================= */
+
+.tw-whatsapp-button {
+  position: fixed;
+  right: 28px;
+  bottom: 110px;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25D366;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+  font-size: 32px;
+  text-decoration: none;
+  z-index: 9997;
+  transition: all 0.3s ease;
+}
+
+.tw-whatsapp-button:hover {
+  background: #1DA851;
+  color: #FFFFFF;
+  transform: translateY(-5px) scale(1.06);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
+}
+
+.tw-whatsapp-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.tw-whatsapp-pulse {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid #25D366;
+  border-radius: 50%;
+  animation: twWhatsappPulse 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes twWhatsappPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Tooltip */
+
+.tw-whatsapp-tooltip {
+  position: absolute;
+  right: 70px;
+  padding: 10px 15px;
+  background: #111111;
+  color: #D4AF37;
+  border: 1px solid #D4AF37;
+  border-radius: 5px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: all 0.3s ease;
+}
+
+.tw-whatsapp-button:hover .tw-whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .tw-whatsapp-button {
+    right: 16px;
+    bottom: 90px;
+    width: 53px;
+    height: 53px;
+    font-size: 29px;
+  }
+
+  .tw-whatsapp-tooltip {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tw-whatsapp-button {
+    right: 14px;
+    bottom: 85px;
+    width: 50px;
+    height: 50px;
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-whatsapp-pulse {
+    animation: none;
+  }
+
+  .tw-whatsapp-button {
+    transition: none;
+  }
+}

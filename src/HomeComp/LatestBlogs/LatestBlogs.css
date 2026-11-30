@@ -1,0 +1,573 @@
+
+/* ==========================================
+   TESOR WORLD | LATEST BLOGS
+   Theme: Modern Royal Fusion
+========================================== */
+
+.tw-blogs {
+  --blog-ivory: #faf3e8;
+  --blog-gold: #b47b20;
+  --blog-light-gold: #e5bd70;
+  --blog-dark: #29190f;
+  --blog-text: #534538;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 65px 0 70px;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(255, 255, 255, 0.85),
+      transparent 65%
+    ),
+    linear-gradient(135deg, #fbf4e9, #f5e9d8);
+}
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.tw-blogs-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* ==========================================
+   DECORATIVE BOTANICAL DETAILS
+========================================== */
+
+.tw-blogs-decoration {
+  position: absolute;
+  z-index: 0;
+  width: 180px;
+  height: 260px;
+  opacity: 0.13;
+  pointer-events: none;
+  background-image: url('/public/images/blogs/latest-blogs-bg.png');
+    background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  overflow: hidden;
+
+}
+
+.tw-blogs-decoration-left {
+  top: 0;
+  left: -45px;
+  transform: rotate(-20deg);
+}
+
+.tw-blogs-decoration-right {
+  top: 0;
+  right: -45px;
+  transform: scaleX(-1) rotate(-20deg);
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.tw-blogs-heading {
+  max-width: 1100px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+/* Brand */
+
+.tw-blogs-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.tw-blogs-brand-icon {
+  margin-bottom: 2px;
+  color: var(--blog-gold);
+  font-size: 36px;
+  line-height: 1;
+}
+
+.tw-blogs-brand-name {
+  color: var(--blog-dark);
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 7px;
+}
+
+.tw-blogs-brand-lines {
+  width: 300px;
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 8px;
+}
+
+.tw-blogs-brand-lines span {
+  flex: 1;
+  height: 1px;
+  background: var(--blog-gold);
+}
+
+/* Latest blogs label */
+
+.tw-blogs-label {
+  display: inline-block;
+  min-width: 215px;
+  padding: 8px 20px;
+  margin-bottom: 14px;
+  color: var(--blog-dark);
+  border: 1px solid var(--blog-gold);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+/* Main title */
+
+.tw-blogs-heading h2 {
+  margin: 0 0 13px;
+  color: var(--blog-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(39px, 4.6vw, 64px);
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -1px;
+}
+
+.tw-blogs-heading h2 span {
+  color: var(--blog-gold);
+  font-style: italic;
+}
+
+/* Description */
+
+.tw-blogs-heading > p {
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--blog-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Ornament */
+
+.tw-blogs-ornament {
+  width: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 17px auto 0;
+  color: var(--blog-gold);
+}
+
+.tw-blogs-ornament span {
+  flex: 1;
+  height: 1px;
+  background: var(--blog-gold);
+}
+
+.tw-blogs-ornament i {
+  font-size: 23px;
+  font-style: normal;
+}
+
+/* ==========================================
+   BLOG GRID
+========================================== */
+
+.tw-blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* ==========================================
+   BLOG CARD
+========================================== */
+
+.tw-blog-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fffaf2;
+  border: 1px solid rgba(180, 123, 32, 0.24);
+  border-radius: 19px;
+  box-shadow: 0 8px 24px rgba(57, 37, 15, 0.09);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.tw-blog-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(180, 123, 32, 0.65);
+  box-shadow: 0 16px 32px rgba(57, 37, 15, 0.13);
+}
+
+/* ==========================================
+   BLOG IMAGE
+========================================== */
+
+.tw-blog-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #e9dcc7;
+}
+
+.tw-blog-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s ease;
+}
+
+.tw-blog-card:hover .tw-blog-image img {
+  transform: scale(1.07);
+}
+
+/* Category badge */
+
+.tw-blog-category {
+  position: absolute;
+  bottom: 0;
+  left: 22px;
+  transform: translateY(1px);
+  padding: 9px 16px;
+  color: #39240d;
+  background: #f6d99e;
+  border: 1px solid #c7953e;
+  border-radius: 30px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+/* ==========================================
+   BLOG CONTENT
+========================================== */
+
+.tw-blog-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 23px 22px 20px;
+}
+
+.tw-blog-content h3 {
+  margin: 0 0 12px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tw-blog-content h3 a {
+  color: var(--blog-dark);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.tw-blog-content h3 a:hover {
+  color: var(--blog-gold);
+}
+
+.tw-blog-content > p {
+  margin: 0 0 18px;
+  color: #5e5144;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* Read more */
+
+.tw-blog-bottom {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: auto;
+}
+
+.tw-blog-read-more {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #95600e;
+  text-decoration: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.tw-blog-read-more:hover {
+  color: #39230f;
+}
+
+.tw-blog-read-more svg {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.tw-blog-read-more:hover svg {
+  transform: translateX(5px);
+}
+
+.tw-blog-bottom-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--blog-gold),
+    transparent
+  );
+}
+
+/* ==========================================
+   EXPLORE ALL BLOGS BUTTON
+========================================== */
+
+.tw-blogs-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.tw-blogs-view-all {
+  min-width: 280px;
+  min-height: 58px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  padding: 0 28px;
+  color: #2b1908;
+  background: linear-gradient(
+    110deg,
+    #f4d48e,
+    #d99e35,
+    #f4d48e
+  );
+  border: 1px solid #bd8424;
+  border-radius: 40px;
+  box-shadow: 0 6px 18px rgba(150, 96, 14, 0.18);
+  text-decoration: none;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tw-blogs-view-all:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(150, 96, 14, 0.27);
+}
+
+.tw-blogs-view-all svg {
+  font-size: 21px;
+  transition: transform 0.3s ease;
+}
+
+.tw-blogs-view-all:hover svg {
+  transform: translateX(5px);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+  .tw-blogs {
+    padding: 55px 0 60px;
+  }
+
+  .tw-blogs-container {
+    padding: 0 4%;
+  }
+
+  .tw-blogs-grid {
+    gap: 16px;
+  }
+
+  .tw-blog-image {
+    height: 210px;
+  }
+
+  .tw-blog-content {
+    padding: 19px 15px;
+  }
+
+  .tw-blog-content h3 {
+    font-size: 19px;
+  }
+
+  .tw-blog-content > p {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .tw-blogs {
+    padding: 45px 0 50px;
+  }
+
+  .tw-blogs-container {
+    padding: 0 16px;
+  }
+
+  .tw-blogs-heading {
+    margin-bottom: 26px;
+  }
+
+  .tw-blogs-brand {
+    margin-bottom: 19px;
+  }
+
+  .tw-blogs-brand-icon {
+    font-size: 31px;
+  }
+
+  .tw-blogs-brand-name {
+    font-size: 14px;
+    letter-spacing: 5px;
+  }
+
+  .tw-blogs-brand-lines {
+    width: 235px;
+  }
+
+  .tw-blogs-label {
+    min-width: 175px;
+    padding: 7px 13px;
+    font-size: 14px;
+    letter-spacing: 3px;
+  }
+
+  .tw-blogs-heading h2 {
+    font-size: clamp(34px, 9vw, 45px);
+    line-height: 1.2;
+  }
+
+  .tw-blogs-heading h2 span {
+    display: block;
+  }
+
+  .tw-blogs-heading > p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .tw-blogs-ornament {
+    width: 180px;
+    margin-top: 13px;
+  }
+
+  .tw-blogs-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tw-blog-card {
+    border-radius: 14px;
+  }
+
+  .tw-blog-image {
+    height: 230px;
+  }
+
+  .tw-blog-category {
+    left: 14px;
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  .tw-blog-content {
+    padding: 20px 17px 18px;
+  }
+
+  .tw-blog-content h3 {
+    font-size: 22px;
+  }
+
+  .tw-blog-content > p {
+    font-size: 13px;
+  }
+
+  .tw-blog-read-more {
+    font-size: 15px;
+  }
+
+  .tw-blogs-footer {
+    margin-top: 27px;
+  }
+
+  .tw-blogs-view-all {
+    min-width: 245px;
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  .tw-blogs-decoration {
+    width: 105px;
+    height: 160px;
+    opacity: 0.07;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 360px) {
+  .tw-blogs-container {
+    padding: 0 12px;
+  }
+
+  .tw-blog-image {
+    height: 200px;
+  }
+
+  .tw-blog-content h3 {
+    font-size: 20px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-blog-card,
+  .tw-blog-image img,
+  .tw-blog-read-more,
+  .tw-blog-read-more svg,
+  .tw-blogs-view-all,
+  .tw-blogs-view-all svg {
+    transition: none;
+  }
+}

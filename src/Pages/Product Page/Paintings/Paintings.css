@@ -1,0 +1,777 @@
+
+.paintings-page {
+  --paintings-dark: #2b1b10;
+  --paintings-gold: #b98732;
+  --paintings-cream: #fcf7ee;
+  --paintings-text: #211811;
+  background: var(--paintings-cream);
+  color: var(--paintings-text);
+  font-family: "DM Sans", sans-serif;
+  overflow: hidden;
+}
+
+.paintings-page * {
+  box-sizing: border-box;
+}
+
+/* HERO */
+
+.paintings-hero {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding: 35px 6.2%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(34, 20, 11, .97) 0%,
+      rgba(43, 27, 15, .78) 37%,
+      rgba(43, 27, 15, .02) 78%
+    ),
+    url("/images/paintings/paintings-hero.webp") center 52% / cover no-repeat;
+}
+
+.paintings-hero-content {
+  max-width: 450px;
+  color: #fff;
+}
+
+.paintings-kicker {
+  color: #e8c75f;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.paintings-hero-content h1 {
+  margin: 14px 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.paintings-hero-content p {
+  max-width: 350px;
+  margin: 0 0 18px;
+  color: #f1e8dc;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.paintings-hero-button {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  border: 1px solid #d1a12f;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #b77c19, #9c6717);
+  color: #fff2d3;
+  font-size: 12px;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.paintings-hero-button:hover {
+  background: #d09a36;
+  color: #fff;
+}
+
+/* BENEFITS */
+
+.paintings-benefits {
+  min-height: 66px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 9px 3.5%;
+  background: #f5ebdc;
+  border-bottom: 1px solid #e8ddcd;
+}
+
+.paintings-benefit {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 10px;
+  border-right: 1px solid #e2d5c3;
+}
+
+.paintings-benefit:last-child {
+  border-right: 0;
+}
+
+.paintings-benefit-icon {
+  color: #8b531c;
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.paintings-benefit h3 {
+  margin: 0 0 3px;
+  color: #231a13;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.paintings-benefit p {
+  margin: 0;
+  color: #62574b;
+  font-size: 11px;
+}
+
+/* PRODUCTS */
+
+.paintings-products {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 34px;
+  padding: 27px 3.4% 40px;
+  background: #fcf8f0;
+}
+
+.paintings-sidebar {
+  padding-top: 5px;
+}
+
+.paintings-sidebar > h2 {
+  margin: 0 0 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e9dfd1;
+  color: #251b14;
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.paintings-filter-group {
+  position: relative;
+  padding: 0 0 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e7ddcf;
+}
+
+.paintings-filter-group h3 {
+  margin: 0 0 9px;
+  color: #241a13;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.paintings-filter-chevron {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  color: #3d3025;
+}
+
+.paintings-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0;
+  color: #3e352c;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.paintings-filter-option input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #a87929;
+  cursor: pointer;
+}
+
+.paintings-colours {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paintings-colour {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgba(70, 53, 34, .35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .2s ease, outline .2s ease;
+}
+
+.paintings-colour.selected {
+  outline: 2px solid #9b6b2d;
+  outline-offset: 2px;
+  transform: scale(.88);
+}
+
+.paintings-colour-clear {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #b9a78e;
+  border-radius: 50%;
+  background: transparent;
+  color: #554532;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.paintings-clear {
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid #9c773c;
+  background: transparent;
+  color: #87632e;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.paintings-product-content {
+  min-width: 0;
+}
+
+.paintings-product-heading {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.paintings-product-heading h2 {
+  margin: 0;
+  color: #251a13;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.paintings-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #352b22;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.paintings-sort select {
+  width: 130px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #dfd5c7;
+  border-radius: 7px;
+  outline: none;
+  background: #fffdf9;
+  color: #352b22;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.paintings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px 13px;
+}
+
+.paintings-card {
+  min-width: 0;
+  text-align: center;
+}
+
+.paintings-card-image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e9ddcc;
+}
+
+.paintings-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.paintings-card:hover .paintings-card-image img {
+  transform: scale(1.045);
+}
+
+.paintings-heart {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 248, 236, .88);
+  color: #5b4936;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.paintings-heart.active {
+  color: #a33e36;
+}
+
+.paintings-heart.active svg {
+  fill: #a33e36;
+}
+
+.paintings-card h3 {
+  margin: 8px 0 0;
+  color: #201811;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.paintings-empty {
+  padding: 40px 15px;
+  color: #76685a;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ART PROMOTIONAL BANNER */
+
+.paintings-craft-banner {
+  min-height: 195px;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  margin: 0 2.1%;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #321d10;
+}
+
+.paintings-craft-image {
+  min-height: 195px;
+  background: url("/images/paintings/paintings-banner.webp") center / cover no-repeat;
+}
+
+.paintings-craft-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 7%;
+  background:
+    radial-gradient(circle at 100% 50%, rgba(190, 137, 42, .15), transparent 38%),
+    #321d10;
+}
+
+.paintings-craft-content .paintings-kicker {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.paintings-craft-content h2 {
+  margin: 9px 0 8px;
+  color: #f3d58e;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 2.7vw, 32px);
+  font-weight: 500;
+  line-height: 1.18;
+}
+
+.paintings-craft-content p {
+  max-width: 390px;
+  margin: 0 0 13px;
+  color: #f2e8d9;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.paintings-craft-content button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1px solid #bd8d2c;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #b17c16, #81510d);
+  color: #fff2d3;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.paintings-craft-content button:hover {
+  background: #c09243;
+}
+
+/* GALLERY */
+
+.paintings-gallery {
+  padding: 20px 2.4% 18px;
+  background: #fcf8f0;
+}
+
+.paintings-gallery-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.paintings-gallery-title span {
+  width: 75px;
+  height: 1px;
+  background: #e5d8c4;
+}
+
+.paintings-gallery-title h2 {
+  margin: 0;
+  color: #241a13;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.paintings-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.paintings-gallery-item {
+  aspect-ratio: 1.28 / 1;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e9ddcc;
+}
+
+.paintings-gallery-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.paintings-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* CONSULTATION */
+
+.paintings-help {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 15px 4.2%;
+  background:
+    linear-gradient(rgba(255, 252, 245, .78), rgba(255, 252, 245, .78)),
+    url("/images/paintings/marble-background.webp") center / cover no-repeat;
+  border-top: 1px solid #eee3d4;
+}
+
+.paintings-help-copy h2 {
+  margin: 0 0 4px;
+  color: #251a13;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.paintings-help-copy p {
+  max-width: 530px;
+  margin: 0;
+  color: #5d5043;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.paintings-help-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-left: 30px;
+  border-left: 1px solid #ded0bc;
+}
+
+.paintings-help-actions button {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.paintings-expert-button {
+  border: 1px solid #b17d24;
+  background: rgba(255, 252, 246, .8);
+  color: #392a1b;
+}
+
+.paintings-expert-button:hover {
+  background: #efe3cf;
+}
+
+.paintings-callback-button {
+  border: 1px solid #302015;
+  background: #302015;
+  color: #fff3dc;
+}
+
+.paintings-callback-button:hover {
+  background: #62421f;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .paintings-products {
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 20px;
+    padding-right: 3%;
+    padding-left: 3%;
+  }
+
+  .paintings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .paintings-benefits {
+    padding-right: 2%;
+    padding-left: 2%;
+  }
+
+  .paintings-benefit {
+    gap: 7px;
+    padding: 0 5px;
+  }
+
+  .paintings-benefit h3 {
+    font-size: 11px;
+  }
+
+  .paintings-benefit p {
+    font-size: 10px;
+  }
+
+  .paintings-help {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .paintings-help-actions {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .paintings-hero {
+    min-height: 400px;
+    padding: 35px 6%;
+    background-position: 62% center;
+  }
+
+  .paintings-hero-content h1 {
+    font-size: 37px;
+  }
+
+  .paintings-hero-content p {
+    max-width: 280px;
+    font-size: 12px;
+  }
+
+  .paintings-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 5px;
+    padding: 14px 12px;
+  }
+
+  .paintings-benefit {
+    justify-content: flex-start;
+    border: 0;
+    gap: 9px;
+  }
+
+  .paintings-benefit-icon {
+    font-size: 24px;
+  }
+
+  .paintings-benefit h3,
+  .paintings-benefit p {
+    font-size: 10px;
+  }
+
+  .paintings-products {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 25px 15px 32px;
+  }
+
+  .paintings-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .paintings-sidebar > h2 {
+    grid-column: 1 / -1;
+    font-size: 19px;
+  }
+
+  .paintings-filter-group {
+    padding: 0 0 8px;
+    margin: 0;
+  }
+
+  .paintings-filter-group h3 {
+    font-size: 11px;
+  }
+
+  .paintings-filter-option {
+    gap: 5px;
+    margin: 7px 0;
+    font-size: 10px;
+  }
+
+  .paintings-filter-option input {
+    width: 12px;
+    height: 12px;
+  }
+
+  .paintings-colours {
+    gap: 5px;
+  }
+
+  .paintings-colour,
+  .paintings-colour-clear {
+    width: 16px;
+    height: 16px;
+  }
+
+  .paintings-clear {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .paintings-product-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .paintings-product-heading h2 {
+    font-size: 25px;
+  }
+
+  .paintings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+
+  .paintings-card h3 {
+    font-size: 11px;
+  }
+
+  .paintings-craft-banner {
+    grid-template-columns: 1fr;
+    margin: 0 12px;
+  }
+
+  .paintings-craft-image {
+    min-height: 210px;
+  }
+
+  .paintings-craft-content {
+    min-height: 220px;
+    padding: 22px;
+  }
+
+  .paintings-craft-content h2 {
+    font-size: 28px;
+  }
+
+  .paintings-gallery {
+    padding: 25px 12px;
+  }
+
+  .paintings-gallery-title {
+    gap: 9px;
+  }
+
+  .paintings-gallery-title span {
+    width: 25px;
+  }
+
+  .paintings-gallery-title h2 {
+    font-size: 19px;
+  }
+
+  .paintings-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .paintings-help {
+    padding: 22px 17px;
+  }
+
+  .paintings-help-copy h2 {
+    font-size: 21px;
+  }
+
+  .paintings-help-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .paintings-help-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    gap: 6px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .paintings-grid {
+    gap: 16px 8px;
+  }
+
+  .paintings-card h3 {
+    font-size: 10px;
+  }
+}

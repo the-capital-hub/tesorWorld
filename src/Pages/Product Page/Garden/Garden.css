@@ -1,0 +1,736 @@
+
+.garden-page {
+  --garden-dark: #243019;
+  --garden-green: #52623a;
+  --garden-gold: #b98732;
+  --garden-cream: #fcf7ee;
+  --garden-text: #211811;
+  background: var(--garden-cream);
+  color: var(--garden-text);
+  font-family: "DM Sans", sans-serif;
+  overflow: hidden;
+}
+
+.garden-page * {
+  box-sizing: border-box;
+}
+
+/* HERO */
+
+.garden-hero {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding: 35px 6%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(17, 27, 10, .95) 0%,
+      rgba(25, 34, 15, .75) 36%,
+      rgba(25, 34, 15, .02) 76%
+    ),
+    url("/images/garden/garden-hero.webp") center 52% / cover no-repeat;
+}
+
+.garden-hero-content {
+  max-width: 470px;
+  color: #fff;
+}
+
+.garden-kicker {
+  color: #e9ce75;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.garden-hero-content h1 {
+  margin: 14px 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(39px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.13;
+}
+
+.garden-hero-content p {
+  max-width: 350px;
+  margin: 0 0 18px;
+  color: #f0eee3;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.garden-hero-button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  border: 1px solid #c59a31;
+  border-radius: 14px;
+  background: rgba(129, 100, 18, .38);
+  color: #fff0b8;
+  font-size: 12px;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.garden-hero-button:hover {
+  background: #a87929;
+  color: #fff;
+}
+
+/* TRUST STRIP */
+
+.garden-trust {
+  min-height: 66px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 9px 4%;
+  background: #f5ebdc;
+  border-bottom: 1px solid #e8ddcd;
+}
+
+.garden-trust-item {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 10px;
+  border-right: 1px solid #e2d5c3;
+}
+
+.garden-trust-item:last-child {
+  border-right: 0;
+}
+
+.garden-trust-icon {
+  color: #79542a;
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.garden-trust-item h3 {
+  margin: 0 0 3px;
+  color: #231a13;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.garden-trust-item p {
+  margin: 0;
+  color: #62574b;
+  font-size: 11px;
+}
+
+/* PRODUCT SECTION */
+
+.garden-products {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 34px;
+  padding: 27px 3.4% 43px;
+  background: #fcf8f0;
+}
+
+.garden-filter-sidebar {
+  padding-top: 5px;
+}
+
+.garden-filter-sidebar > h2 {
+  margin: 0 0 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e9dfd1;
+  color: #251b14;
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.garden-filter-group {
+  position: relative;
+  padding: 0 0 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e7ddcf;
+}
+
+.garden-filter-group h3 {
+  margin: 0 0 9px;
+  color: #241a13;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.garden-filter-chevron {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  color: #3d3025;
+}
+
+.garden-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0;
+  color: #3e352c;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.garden-filter-option input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #65733e;
+  cursor: pointer;
+}
+
+.garden-clear-filter {
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid #8a7948;
+  background: transparent;
+  color: #697044;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.garden-product-content {
+  min-width: 0;
+}
+
+.garden-product-heading {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.garden-product-heading h2 {
+  margin: 0;
+  color: #251a13;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.garden-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #352b22;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.garden-sort select {
+  width: 130px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #dfd5c7;
+  border-radius: 7px;
+  outline: none;
+  background: #fffdf9;
+  color: #352b22;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.garden-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px 13px;
+}
+
+.garden-product-card {
+  min-width: 0;
+  text-align: center;
+}
+
+.garden-product-image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e5e5d6;
+}
+
+.garden-product-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.garden-product-card:hover .garden-product-image img {
+  transform: scale(1.045);
+}
+
+.garden-heart {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 248, 236, .86);
+  color: #4e5438;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.garden-heart.active {
+  color: #a33e36;
+}
+
+.garden-heart.active svg {
+  fill: #a33e36;
+}
+
+.garden-product-card h3 {
+  margin: 8px 0 0;
+  color: #201811;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.garden-no-products {
+  padding: 40px 15px;
+  color: #76685a;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* OUTDOOR LIVING BANNER */
+
+.garden-outdoor-banner {
+  min-height: 190px;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  margin: 0 2.1%;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #25341b;
+}
+
+.garden-outdoor-image {
+  min-height: 190px;
+  background: url("/images/garden/outdoor-living.webp") center / cover no-repeat;
+}
+
+.garden-outdoor-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 7%;
+  background:
+    radial-gradient(circle at 100% 50%, rgba(147, 160, 74, .16), transparent 38%),
+    #26351c;
+}
+
+.garden-outdoor-content .garden-kicker {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.garden-outdoor-content h2 {
+  margin: 9px 0 8px;
+  color: #edda9b;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 2.7vw, 32px);
+  font-weight: 500;
+  line-height: 1.18;
+}
+
+.garden-outdoor-content p {
+  max-width: 370px;
+  margin: 0 0 13px;
+  color: #f0eee3;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.garden-outdoor-content button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1px solid #c19438;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #b17c16, #81510d);
+  color: #fff2d3;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.garden-outdoor-content button:hover {
+  background: #c09243;
+}
+
+/* GALLERY */
+
+.garden-gallery {
+  padding: 20px 2.4% 18px;
+  background: #fcf8f0;
+}
+
+.garden-gallery-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.garden-gallery-title span {
+  width: 75px;
+  height: 1px;
+  background: #e5d8c4;
+}
+
+.garden-gallery-title h2 {
+  margin: 0;
+  color: #241a13;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.garden-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.garden-gallery-item {
+  aspect-ratio: 1.28 / 1;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e4e6d8;
+}
+
+.garden-gallery-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.garden-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* CONSULTATION */
+
+.garden-help {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 15px 4.2%;
+  background:
+    linear-gradient(rgba(255, 252, 245, .78), rgba(255, 252, 245, .78)),
+    url("/images/garden/marble-background.webp") center / cover no-repeat;
+  border-top: 1px solid #eee3d4;
+}
+
+.garden-help-copy h2 {
+  margin: 0 0 4px;
+  color: #251a13;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.garden-help-copy p {
+  max-width: 530px;
+  margin: 0;
+  color: #5d5043;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.garden-help-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-left: 30px;
+  border-left: 1px solid #ded0bc;
+}
+
+.garden-help-actions button {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.garden-expert-button {
+  border: 1px solid #8a9560;
+  background: rgba(255, 252, 246, .8);
+  color: #392a1b;
+}
+
+.garden-expert-button:hover {
+  background: #e9ebdc;
+}
+
+.garden-callback-button {
+  border: 1px solid #302015;
+  background: #302015;
+  color: #fff3dc;
+}
+
+.garden-callback-button:hover {
+  background: #62421f;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .garden-products {
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 20px;
+    padding-right: 3%;
+    padding-left: 3%;
+  }
+
+  .garden-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .garden-trust {
+    padding-right: 2%;
+    padding-left: 2%;
+  }
+
+  .garden-trust-item {
+    gap: 7px;
+    padding: 0 5px;
+  }
+
+  .garden-trust-item h3 {
+    font-size: 11px;
+  }
+
+  .garden-trust-item p {
+    font-size: 10px;
+  }
+
+  .garden-help {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .garden-help-actions {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .garden-hero {
+    min-height: 420px;
+    padding: 35px 6%;
+    background-position: 62% center;
+  }
+
+  .garden-hero-content {
+    max-width: 330px;
+  }
+
+  .garden-hero-content h1 {
+    font-size: 38px;
+  }
+
+  .garden-hero-content p {
+    max-width: 280px;
+    font-size: 12px;
+  }
+
+  .garden-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 5px;
+    padding: 14px 12px;
+  }
+
+  .garden-trust-item {
+    justify-content: flex-start;
+    border: 0;
+    gap: 9px;
+  }
+
+  .garden-trust-icon {
+    font-size: 24px;
+  }
+
+  .garden-trust-item h3,
+  .garden-trust-item p {
+    font-size: 10px;
+  }
+
+  .garden-products {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 25px 15px 32px;
+  }
+
+  .garden-filter-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .garden-filter-sidebar > h2 {
+    grid-column: 1 / -1;
+    font-size: 19px;
+  }
+
+  .garden-filter-group {
+    padding: 0 0 8px;
+    margin: 0;
+  }
+
+  .garden-filter-group h3 {
+    font-size: 11px;
+  }
+
+  .garden-filter-option {
+    gap: 5px;
+    margin: 7px 0;
+    font-size: 10px;
+  }
+
+  .garden-filter-option input {
+    width: 12px;
+    height: 12px;
+  }
+
+  .garden-clear-filter {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .garden-product-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .garden-product-heading h2 {
+    font-size: 25px;
+  }
+
+  .garden-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+
+  .garden-product-card h3 {
+    font-size: 11px;
+  }
+
+  .garden-outdoor-banner {
+    grid-template-columns: 1fr;
+    margin: 0 12px;
+  }
+
+  .garden-outdoor-image {
+    min-height: 210px;
+  }
+
+  .garden-outdoor-content {
+    min-height: 205px;
+    padding: 22px;
+  }
+
+  .garden-outdoor-content h2 {
+    font-size: 29px;
+  }
+
+  .garden-gallery {
+    padding: 25px 12px;
+  }
+
+  .garden-gallery-title {
+    gap: 9px;
+  }
+
+  .garden-gallery-title span {
+    width: 25px;
+  }
+
+  .garden-gallery-title h2 {
+    font-size: 19px;
+  }
+
+  .garden-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .garden-help {
+    padding: 22px 17px;
+  }
+
+  .garden-help-copy h2 {
+    font-size: 21px;
+  }
+
+  .garden-help-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .garden-help-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    gap: 6px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .garden-product-grid {
+    gap: 16px 8px;
+  }
+
+  .garden-product-card h3 {
+    font-size: 10px;
+  }
+}

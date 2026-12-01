@@ -1,0 +1,807 @@
+
+.mattress-page {
+  --mt-brown: #281a10;
+  --mt-deep: #351f0e;
+  --mt-gold: #b47b28;
+  --mt-gold-light: #e4b85e;
+  --mt-ivory: #fbf4eb;
+  --mt-text: #251c15;
+  --mt-muted: #786b5e;
+  background: var(--mt-ivory);
+  color: var(--mt-text);
+  font-family: "DM Sans", sans-serif;
+  overflow: hidden;
+}
+
+.mattress-page * {
+  box-sizing: border-box;
+}
+
+.mattress-page button,
+.mattress-page select {
+  font: inherit;
+}
+
+.mattress-page button {
+  cursor: pointer;
+}
+
+/* HERO */
+
+.mt-hero {
+  min-height: 490px;
+  padding: 65px 6.5%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(36, 20, 8, .96),
+      rgba(36, 20, 8, .80) 31%,
+      rgba(36, 20, 8, .12) 72%
+    ),
+    url("/images/mattress/mattress-hero.webp") center 55% / cover no-repeat;
+}
+
+.mt-hero-content {
+  max-width: 490px;
+  color: #fff;
+}
+
+.mt-eyebrow {
+  display: block;
+  color: var(--mt-gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.mt-hero h1 {
+  max-width: 480px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.08;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.mt-hero p {
+  max-width: 390px;
+  color: #f1e8dc;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 25px;
+}
+
+.mt-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 13px 21px;
+  background: #bd7c08;
+  color: #fff;
+  border: 1px solid #d09319;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+.mt-primary-btn:hover {
+  background: #95600c;
+  transform: translateY(-2px);
+}
+
+/* FEATURES */
+
+.mt-features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fffaf3;
+  padding: 19px 4%;
+  border-bottom: 1px solid #eadbc8;
+}
+
+.mt-feature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 5px 14px;
+  border-right: 1px solid #dfc6a5;
+}
+
+.mt-feature:last-child {
+  border-right: 0;
+}
+
+.mt-feature-icon {
+  color: #a56b21;
+  font-family: serif;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.mt-feature h4 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mt-feature p {
+  margin: 0;
+  color: var(--mt-muted);
+  font-size: 12px;
+}
+
+/* PRODUCT LAYOUT */
+
+.mt-products-section {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  padding: 40px 3.5% 45px;
+}
+
+.mt-sidebar {
+  position: sticky;
+  top: 20px;
+  background: #fffaf4;
+  border: 1px solid #eadcc9;
+  padding: 18px 15px;
+  z-index: 2;
+}
+
+.mt-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eadcc9;
+}
+
+.mt-filter-heading h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  margin: 0;
+}
+
+.mt-filter-heading button {
+  background: transparent;
+  border: 0;
+  color: #98631e;
+  font-size: 12px;
+}
+
+.mt-filter-group {
+  padding: 14px 0;
+  border-bottom: 1px solid #eadcc9;
+}
+
+.mt-filter-title {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: 0;
+  color: var(--mt-text);
+  font-family: "Playfair Display", serif !important;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mt-filter-title svg {
+  color: #8f5d21;
+  transition: transform .25s ease;
+}
+
+.mt-filter-title svg.mt-chevron-open {
+  transform: rotate(180deg);
+}
+
+.mt-filter-options {
+  display: grid;
+  gap: 9px;
+  padding-top: 13px;
+}
+
+.mt-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #514437;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mt-checkbox input {
+  position: absolute;
+  opacity: 0;
+}
+
+.mt-checkmark {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #b98a52;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.mt-checkbox input:checked + .mt-checkmark {
+  background: var(--mt-gold);
+  border-color: var(--mt-gold);
+}
+
+.mt-checkbox input:checked + .mt-checkmark::after {
+  content: "✓";
+  position: absolute;
+  top: -3px;
+  left: 1px;
+  color: white;
+  font-size: 12px;
+}
+
+/* PRODUCT HEADING */
+
+.mt-products-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 23px;
+}
+
+.mt-products-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 3vw, 37px);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.mt-products-heading p {
+  margin: 7px 0 0;
+  color: var(--mt-muted);
+  font-size: 13px;
+}
+
+.mt-sort {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.mt-sort label {
+  color: var(--mt-muted);
+  font-size: 12px;
+}
+
+.mt-sort select {
+  min-width: 145px;
+  padding: 10px 12px;
+  border: 1px solid #e2d2bf;
+  background: #fffaf4;
+  color: var(--mt-text);
+  font-size: 12px;
+  outline: none;
+}
+
+/* PRODUCT GRID */
+
+.mt-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px 14px;
+}
+
+.mt-product-card {
+  min-width: 0;
+}
+
+.mt-product-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.05;
+  background: #e8d9c6;
+}
+
+.mt-product-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.mt-product-card:hover .mt-product-image > img {
+  transform: scale(1.06);
+}
+
+.mt-wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(44, 28, 17, .88);
+  color: #fff;
+  font-size: 16px;
+  z-index: 2;
+}
+
+.mt-wishlist.active {
+  background: #a16b25;
+}
+
+.mt-wishlist.active svg {
+  fill: currentColor;
+}
+
+.mt-quick-enquiry {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  right: 9px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  background: rgba(38, 24, 14, .94);
+  color: white;
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: .3s ease;
+}
+
+.mt-product-card:hover .mt-quick-enquiry {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mt-product-info {
+  text-align: center;
+  padding: 11px 4px 0;
+}
+
+.mt-product-info > span {
+  display: block;
+  color: #9a713e;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.mt-product-info h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.mt-product-info > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  padding: 3px;
+  background: transparent;
+  color: #98631e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mt-empty-state {
+  text-align: center;
+  padding: 55px 20px;
+  background: #fffaf4;
+  border: 1px solid #eadcc9;
+}
+
+.mt-empty-state h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+.mt-empty-state p {
+  color: var(--mt-muted);
+  font-size: 13px;
+}
+
+.mt-empty-state button {
+  padding: 11px 18px;
+  margin-top: 10px;
+  border: 0;
+  background: var(--mt-brown);
+  color: #fff;
+  font-size: 12px;
+}
+
+/* COMFORT BANNER */
+
+.mt-comfort-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 260px;
+  margin: 0 3.5% 42px;
+  overflow: hidden;
+  background: #2b1a0c;
+}
+
+.mt-comfort-image {
+  min-height: 260px;
+  background: url("/images/mattress/mattress-comfort-banner.webp") center / cover no-repeat;
+}
+
+.mt-comfort-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 27px 7%;
+  color: #fff;
+  background:
+    radial-gradient(circle at 95% 90%, rgba(183, 134, 50, .2), transparent 35%),
+    #2b1a0c;
+}
+
+.mt-comfort-content .mt-eyebrow {
+  margin-bottom: 9px;
+  font-size: 10px;
+}
+
+.mt-comfort-content h2 {
+  max-width: 430px;
+  color: #e7bb69;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 3vw, 40px);
+  line-height: 1.14;
+  margin: 0 0 11px;
+}
+
+.mt-comfort-content p {
+  max-width: 430px;
+  color: #eee1d0;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 17px;
+}
+
+.mt-comfort-content .mt-primary-btn {
+  padding: 11px 17px;
+}
+
+/* BEDROOM GALLERY */
+
+.mt-gallery-section {
+  padding: 0 3.5% 45px;
+}
+
+.mt-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 23px;
+  text-align: center;
+}
+
+.mt-section-title span {
+  width: 65px;
+  height: 1px;
+  background: var(--mt-gold);
+}
+
+.mt-section-title h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 600;
+  margin: 0;
+}
+
+.mt-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.mt-gallery-image {
+  aspect-ratio: 1.35 / 1;
+  overflow: hidden;
+  background: #e8d9c6;
+}
+
+.mt-gallery-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.mt-gallery-image:hover img {
+  transform: scale(1.05);
+}
+
+/* CONSULTATION CTA */
+
+.mt-contact-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 27px 4.5%;
+  background:
+    linear-gradient(rgba(248, 242, 233, .94), rgba(248, 242, 233, .94)),
+    url("/images/mattress/marble-background.webp") center / cover;
+  border-top: 1px solid #eadbc8;
+}
+
+.mt-contact-copy {
+  max-width: 550px;
+}
+
+.mt-contact-copy h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(23px, 2.8vw, 32px);
+  margin: 0 0 8px;
+}
+
+.mt-contact-copy p {
+  color: var(--mt-muted);
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.mt-contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.mt-outline-btn,
+.mt-dark-btn {
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 17px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+.mt-outline-btn {
+  color: #442b16;
+  background: transparent;
+  border: 1px solid #a96c23;
+}
+
+.mt-dark-btn {
+  color: #fff;
+  background: #4a2b0d;
+  border: 1px solid #4a2b0d;
+}
+
+.mt-outline-btn:hover,
+.mt-dark-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* MOBILE FILTER */
+
+.mt-mobile-filter-bar {
+  display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .mt-products-section {
+    grid-template-columns: 185px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .mt-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mt-feature {
+    padding-inline: 8px;
+  }
+
+  .mt-contact-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .mt-hero {
+    min-height: 430px;
+    padding: 50px 6%;
+    background-position: 60% center;
+  }
+
+  .mt-hero h1 {
+    font-size: 43px;
+  }
+
+  .mt-features {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 0;
+    padding: 18px 4%;
+  }
+
+  .mt-feature {
+    justify-content: flex-start;
+    border-right: 0;
+    padding: 8px;
+  }
+
+  .mt-feature:nth-child(odd) {
+    border-right: 1px solid #dfc6a5;
+  }
+
+  .mt-products-section {
+    display: block;
+    padding: 27px 4%;
+  }
+
+  .mt-mobile-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .mt-mobile-filter-bar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #c8a77f;
+    background: #fffaf4;
+    color: var(--mt-text);
+    font-size: 12px;
+  }
+
+  .mt-mobile-filter-bar span {
+    color: var(--mt-muted);
+    font-size: 12px;
+  }
+
+  .mt-sidebar {
+    display: none;
+    position: static;
+    margin-bottom: 22px;
+  }
+
+  .mt-sidebar.mt-sidebar-visible {
+    display: block;
+  }
+
+  .mt-products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mt-sort {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mt-sort select {
+    flex: 1;
+  }
+
+  .mt-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 12px;
+  }
+
+  .mt-quick-enquiry {
+    opacity: 1;
+    transform: none;
+    font-size: 11px;
+    padding: 9px 5px;
+  }
+
+  .mt-comfort-banner {
+    grid-template-columns: 1fr;
+    margin: 0 4% 35px;
+  }
+
+  .mt-comfort-image {
+    min-height: 215px;
+  }
+
+  .mt-comfort-content {
+    padding: 25px 7%;
+  }
+
+  .mt-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .mt-section-title {
+    gap: 9px;
+  }
+
+  .mt-section-title span {
+    width: 22px;
+  }
+
+  .mt-contact-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mt-contact-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .mt-hero {
+    min-height: 390px;
+    background-position: 62% center;
+  }
+
+  .mt-hero h1 {
+    font-size: 36px;
+  }
+
+  .mt-hero p {
+    font-size: 13px;
+  }
+
+  .mt-features {
+    grid-template-columns: 1fr;
+  }
+
+  .mt-feature,
+  .mt-feature:nth-child(odd) {
+    border-right: 0;
+    border-bottom: 1px solid #eadbc8;
+    padding: 10px 5px;
+  }
+
+  .mt-feature:last-child {
+    border-bottom: 0;
+  }
+
+  .mt-products-heading h2 {
+    font-size: 27px;
+  }
+
+  .mt-product-info h3 {
+    font-size: 14px;
+  }
+
+  .mt-gallery-section {
+    padding-inline: 4%;
+  }
+
+  .mt-section-title h2 {
+    font-size: 21px;
+  }
+}

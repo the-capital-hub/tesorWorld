@@ -1,0 +1,880 @@
+
+.category-page {
+  --mandir-dark: #211a16;
+  --mandir-gold: #a87929;
+  --mandir-gold-light: #c49a53;
+  --mandir-ivory: #f5efe4;
+  --mandir-white: #fff;
+  --mandir-text: #302720;
+  --mandir-muted: #82776c;
+  color: var(--mandir-text);
+  font-family: "DM Sans", sans-serif;
+  overflow: hidden;
+}
+
+.mandir-container {
+  width: min(1380px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.mandir-eyebrow {
+  display: block;
+  color: var(--mandir-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1.6;
+}
+
+/* HERO */
+
+.mandir-hero {
+  min-height: 590px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--mandir-dark);
+  color: var(--mandir-white);
+}
+
+.mandir-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(25, 18, 13, 0.92) 0%,
+    rgba(25, 18, 13, 0.72) 43%,
+    rgba(25, 18, 13, 0.12) 100%
+  );
+}
+
+.mandir-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+.mandir-hero-content .mandir-eyebrow {
+  color: #d5b274;
+}
+
+.mandir-hero-content h1 {
+  max-width: 650px;
+  margin: 20px 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(44px, 5.3vw, 76px);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.mandir-hero-content p {
+  max-width: 490px;
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.mandir-gold-button,
+.mandir-dark-button {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 25px;
+  border: 1px solid var(--mandir-gold);
+  background: var(--mandir-gold);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.mandir-gold-button:hover {
+  background: transparent;
+  color: #fff;
+}
+
+.mandir-hero-bottom {
+  position: absolute;
+  z-index: 2;
+  right: 40px;
+  bottom: 22px;
+  left: 40px;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* TRUST STRIP */
+
+.mandir-trust-strip {
+  padding: 23px 0;
+  background: var(--mandir-ivory);
+  border-bottom: 1px solid #e7dfd2;
+}
+
+.mandir-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.mandir-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 5px 15px;
+  border-right: 1px solid #ded4c5;
+  color: var(--mandir-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mandir-trust-item:last-child {
+  border-right: 0;
+}
+
+.mandir-trust-number {
+  color: var(--mandir-gold);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+}
+
+/* PRODUCT SECTION */
+
+.mandir-products-section {
+  padding: 75px 0 90px;
+  background: #fff;
+}
+
+.mandir-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.mandir-section-heading h2,
+.mandir-gallery-heading h2,
+.mandir-consultation h2 {
+  margin: 10px 0;
+  color: var(--mandir-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(30px, 3.5vw, 45px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.mandir-section-heading p,
+.mandir-gallery-heading p {
+  margin: 0;
+  color: var(--mandir-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.mandir-shop-layout {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  align-items: start;
+  gap: 35px;
+}
+
+.mandir-sidebar {
+  position: sticky;
+  top: 25px;
+  padding: 23px 20px;
+  border: 1px solid #e9e3da;
+  background: #fff;
+}
+
+.mandir-sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e9e3da;
+}
+
+.mandir-sidebar-top h3 {
+  margin: 0;
+  color: var(--mandir-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.mandir-sidebar-top > button:not(.mandir-close-filter) {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--mandir-gold);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mandir-close-filter {
+  display: none;
+}
+
+.mandir-filter-group {
+  padding: 22px 0;
+  border-bottom: 1px solid #e9e3da;
+}
+
+.mandir-filter-group h4 {
+  margin: 0 0 16px;
+  color: var(--mandir-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mandir-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 13px 0;
+  color: #62584f;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mandir-filter-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.mandir-custom-checkbox {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #c9bba8;
+  color: transparent;
+}
+
+.mandir-custom-checkbox svg {
+  width: 12px;
+  height: 12px;
+}
+
+.mandir-filter-option input:checked + .mandir-custom-checkbox {
+  border-color: var(--mandir-gold);
+  background: var(--mandir-gold);
+  color: #fff;
+}
+
+.mandir-apply-filters {
+  display: none;
+}
+
+.mandir-product-toolbar {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+  color: var(--mandir-muted);
+  font-size: 13px;
+}
+
+.mandir-product-toolbar strong {
+  color: var(--mandir-dark);
+}
+
+.mandir-sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mandir-sort select {
+  min-width: 145px;
+  appearance: none;
+  padding: 10px 28px 10px 12px;
+  border: 1px solid #e6ded4;
+  border-radius: 0;
+  background: #fff;
+  color: var(--mandir-dark);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mandir-sort > svg {
+  position: absolute;
+  right: 9px;
+  pointer-events: none;
+}
+
+.mandir-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 20px;
+}
+
+.mandir-product-card {
+  min-width: 0;
+}
+
+.mandir-product-image {
+  position: relative;
+  aspect-ratio: 0.82;
+  overflow: hidden;
+  background: #f3eee7;
+}
+
+.mandir-product-image > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.mandir-product-card:hover .mandir-product-image > img {
+  transform: scale(1.06);
+}
+
+.mandir-wishlist {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--mandir-dark);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.mandir-wishlist.active {
+  color: #a33e36;
+}
+
+.mandir-wishlist.active svg {
+  fill: #a33e36;
+}
+
+.mandir-quick-enquiry {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  background: rgba(33, 26, 22, 0.94);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: 0.3s ease;
+}
+
+.mandir-product-card:hover .mandir-quick-enquiry,
+.mandir-quick-enquiry:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mandir-product-info {
+  padding: 16px 2px 0;
+}
+
+.mandir-product-info > span {
+  color: var(--mandir-gold);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.mandir-product-info h3 {
+  margin: 7px 0 11px;
+  color: var(--mandir-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.mandir-product-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mandir-product-meta span {
+  padding: 5px 9px;
+  background: var(--mandir-ivory);
+  color: #65594d;
+  font-size: 11px;
+}
+
+.mandir-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 0 5px;
+  border: 0;
+  border-bottom: 1px solid var(--mandir-gold);
+  background: transparent;
+  color: var(--mandir-dark);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.mandir-empty-state {
+  padding: 65px 20px;
+  background: var(--mandir-ivory);
+  text-align: center;
+}
+
+.mandir-empty-state h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.mandir-empty-state p {
+  color: var(--mandir-muted);
+  font-size: 13px;
+}
+
+.mandir-empty-state button {
+  margin-top: 12px;
+  padding: 12px 20px;
+  border: 0;
+  background: var(--mandir-dark);
+  color: #fff;
+  cursor: pointer;
+}
+
+.mandir-mobile-filter-button {
+  display: none;
+}
+
+/* CUSTOM DESIGN */
+
+.mandir-custom-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 450px;
+  background: var(--mandir-ivory);
+}
+
+.mandir-custom-image {
+  min-height: 450px;
+  overflow: hidden;
+}
+
+.mandir-custom-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.mandir-custom-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 65px clamp(35px, 8vw, 120px);
+}
+
+.mandir-custom-content h2 {
+  max-width: 500px;
+  margin: 15px 0;
+  color: var(--mandir-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.mandir-custom-content p {
+  max-width: 440px;
+  margin: 0 0 25px;
+  color: var(--mandir-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.mandir-dark-button {
+  background: var(--mandir-dark);
+  border-color: var(--mandir-dark);
+}
+
+.mandir-dark-button:hover {
+  background: transparent;
+  color: var(--mandir-dark);
+}
+
+/* GALLERY */
+
+.mandir-gallery-section {
+  padding: 85px 0;
+  background: #fff;
+}
+
+.mandir-gallery-heading {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.mandir-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.mandir-gallery-image {
+  aspect-ratio: 0.9;
+  overflow: hidden;
+  background: var(--mandir-ivory);
+}
+
+.mandir-gallery-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.mandir-gallery-image:hover img {
+  transform: scale(1.05);
+}
+
+/* CONSULTATION */
+
+.mandir-consultation {
+  padding: 60px 0;
+  background: var(--mandir-dark);
+  color: #fff;
+}
+
+.mandir-consultation-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.mandir-consultation .mandir-eyebrow {
+  color: #d5b274;
+}
+
+.mandir-consultation h2 {
+  margin: 10px 0;
+  color: #fff;
+}
+
+.mandir-consultation p {
+  max-width: 600px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.mandir-consultation .mandir-gold-button {
+  flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 1500px) {
+  .mandir-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .mandir-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mandir-shop-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .mandir-custom-content {
+    padding: 45px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mandir-container {
+    width: min(100% - 36px, 600px);
+  }
+
+  .mandir-hero {
+    min-height: 530px;
+    background-position: 60% center;
+  }
+
+  .mandir-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(25, 18, 13, 0.9),
+      rgba(25, 18, 13, 0.55)
+    );
+  }
+
+  .mandir-hero-content {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .mandir-hero-content h1 {
+    max-width: 480px;
+    font-size: clamp(40px, 11vw, 58px);
+  }
+
+  .mandir-hero-content p {
+    max-width: 390px;
+    font-size: 13px;
+  }
+
+  .mandir-hero-bottom {
+    right: 18px;
+    left: 18px;
+    font-size: 9px;
+  }
+
+  .mandir-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
+  }
+
+  .mandir-trust-item {
+    justify-content: flex-start;
+    padding: 5px 8px;
+    border-right: 0;
+    font-size: 11px;
+  }
+
+  .mandir-products-section {
+    padding: 55px 0;
+  }
+
+  .mandir-section-heading {
+    align-items: flex-end;
+    margin-bottom: 28px;
+  }
+
+  .mandir-section-heading h2 {
+    font-size: 32px;
+  }
+
+  .mandir-section-heading p {
+    font-size: 12px;
+  }
+
+  .mandir-mobile-filter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border: 1px solid #ded4c5;
+    background: #fff;
+    color: var(--mandir-dark);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .mandir-shop-layout {
+    display: block;
+  }
+
+  .mandir-sidebar {
+    position: fixed;
+    z-index: 1002;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(320px, 88vw);
+    overflow-y: auto;
+    padding: 25px 20px;
+    background: #fff;
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+  }
+
+  .mandir-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .mandir-close-filter {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 0;
+    background: var(--mandir-ivory);
+    color: var(--mandir-dark);
+  }
+
+  .mandir-filter-backdrop {
+    position: fixed;
+    z-index: 1001;
+    inset: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .mandir-apply-filters {
+    width: 100%;
+    min-height: 45px;
+    display: block;
+    margin-top: 20px;
+    border: 0;
+    background: var(--mandir-dark);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  .mandir-product-toolbar {
+    margin-bottom: 17px;
+  }
+
+  .mandir-product-toolbar > span,
+  .mandir-sort > span {
+    font-size: 11px;
+  }
+
+  .mandir-sort {
+    gap: 5px;
+  }
+
+  .mandir-sort select {
+    min-width: 115px;
+    max-width: 130px;
+    font-size: 11px;
+  }
+
+  .mandir-product-grid {
+    gap: 25px 12px;
+  }
+
+  .mandir-product-info h3 {
+    font-size: 16px;
+  }
+
+  .mandir-product-info > span {
+    font-size: 10px;
+  }
+
+  .mandir-product-meta {
+    flex-wrap: wrap;
+  }
+
+  .mandir-product-meta span {
+    font-size: 10px;
+  }
+
+  .mandir-quick-enquiry {
+    min-height: 36px;
+    opacity: 1;
+    transform: none;
+    font-size: 11px;
+  }
+
+  .mandir-custom-section {
+    grid-template-columns: 1fr;
+  }
+
+  .mandir-custom-image {
+    min-height: 280px;
+    max-height: 350px;
+  }
+
+  .mandir-custom-content {
+    padding: 40px 22px;
+  }
+
+  .mandir-custom-content h2 {
+    font-size: 35px;
+  }
+
+  .mandir-gallery-section {
+    padding: 60px 0;
+  }
+
+  .mandir-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .mandir-consultation {
+    padding: 45px 0;
+  }
+
+  .mandir-consultation-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mandir-consultation h2 {
+    font-size: 33px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mandir-container {
+    width: calc(100% - 28px);
+  }
+
+  .mandir-product-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 9px;
+  }
+
+  .mandir-product-info h3 {
+    font-size: 15px;
+  }
+
+  .mandir-product-link {
+    font-size: 10px;
+  }
+
+  .mandir-section-heading h2 {
+    font-size: 28px;
+  }
+}

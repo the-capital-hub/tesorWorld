@@ -1,0 +1,749 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap");
+
+/* =====================================
+   PRIVACY PAGE BASE
+===================================== */
+
+.tw-privacy-page {
+  --privacy-ivory: #F7F0E6;
+  --privacy-cream: #FBF7F0;
+  --privacy-walnut: #211A16;
+  --privacy-brown: #49301F;
+  --privacy-gold: #A87929;
+  --privacy-border: rgba(168, 121, 41, .25);
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--privacy-walnut);
+  background: var(--privacy-cream);
+  font-family: "Manrope", sans-serif;
+}
+
+.tw-privacy-page *,
+.tw-privacy-page *::before,
+.tw-privacy-page *::after {
+  box-sizing: border-box;
+}
+
+.tw-privacy-page a {
+  text-decoration: none;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.tw-privacy-hero {
+  min-height: 325px;
+
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+
+  background: #F0E2CE;
+}
+
+.tw-privacy-hero-content {
+  padding: 35px clamp(25px, 5vw, 80px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(255,255,255,.7),
+      transparent 50%
+    ),
+    linear-gradient(
+      110deg,
+      #F4E9D9,
+      #F7EBDD
+    );
+}
+
+.tw-privacy-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  color: var(--privacy-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.tw-privacy-eyebrow-line {
+  width: 55px;
+  height: 2px;
+  background: var(--privacy-gold);
+}
+
+.tw-privacy-hero h1 {
+  margin: 16px 0 12px;
+
+  color: var(--privacy-brown);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(40px, 4vw, 58px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+}
+
+.tw-privacy-gold-line {
+  width: 55px;
+  height: 2px;
+  margin: 3px 0 15px;
+  background: var(--privacy-gold);
+}
+
+.tw-privacy-hero-content p {
+  max-width: 440px;
+  margin: 0;
+
+  color: #4F4136;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.tw-privacy-hero-image {
+  min-height: 325px;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(48, 30, 16, .04),
+      transparent
+    ),
+    url("/images/privacy/privacy-hero.webp");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* =====================================
+   PRIVACY INFORMATION
+===================================== */
+
+.tw-privacy-information {
+  width: min(1380px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 38px 0 30px;
+}
+
+.tw-privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* =====================================
+   PRIVACY CARDS
+===================================== */
+
+.tw-privacy-card {
+  min-height: 205px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  border: 1px solid var(--privacy-border);
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #FBF5EC,
+      #F8EEE1
+    );
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.tw-privacy-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 121, 41, .55);
+  box-shadow: 0 12px 30px rgba(70, 44, 22, .07);
+}
+
+.tw-privacy-card-top {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tw-privacy-icon-box {
+  width: 76px;
+  height: 76px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+
+  color: var(--privacy-gold);
+  background: #F3E5D1;
+}
+
+.tw-privacy-icon-box svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.5;
+}
+
+.tw-privacy-card-number {
+  color: rgba(168, 121, 41, .65);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.tw-privacy-card-line {
+  width: 48px;
+  height: 2px;
+  margin: 17px 0 12px;
+  background: var(--privacy-gold);
+}
+
+.tw-privacy-card-content h2 {
+  margin: 0 0 8px;
+
+  color: var(--privacy-brown);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tw-privacy-card-content p {
+  margin: 0;
+
+  color: #514338;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* =====================================
+   INFORMATION DETAILS
+===================================== */
+
+.tw-privacy-details {
+  width: min(1380px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 18px 0 35px;
+}
+
+.tw-privacy-details-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.tw-privacy-section-label {
+  color: var(--privacy-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.tw-privacy-details-heading h2,
+.tw-privacy-usage-heading h2 {
+  margin: 9px 0;
+
+  color: var(--privacy-brown);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tw-privacy-details-heading p {
+  margin: 0;
+  color: #716154;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.tw-privacy-data-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tw-privacy-data-item {
+  min-height: 75px;
+  padding: 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  border: 1px solid var(--privacy-border);
+  border-radius: 11px;
+
+  background: #F8F0E5;
+}
+
+.tw-privacy-data-item span {
+  color: var(--privacy-gold);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tw-privacy-data-item p {
+  margin: 0;
+  color: var(--privacy-brown);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* =====================================
+   HOW WE USE INFORMATION
+===================================== */
+
+.tw-privacy-usage {
+  width: min(1380px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 10px 0 38px;
+}
+
+.tw-privacy-usage-heading {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.tw-privacy-usage-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tw-privacy-usage-item {
+  min-height: 75px;
+  padding: 14px 17px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  border: 1px solid var(--privacy-border);
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #FBF5EC,
+    #F8EEE1
+  );
+}
+
+.tw-privacy-usage-item span {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  color: #FFF8EF;
+  background: var(--privacy-brown);
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tw-privacy-usage-item p {
+  margin: 0;
+  color: #514338;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* =====================================
+   CONTACT BANNER
+===================================== */
+
+.tw-privacy-contact {
+  width: min(1380px, calc(100% - 64px));
+  min-height: 255px;
+  margin: 0 auto 25px;
+
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+
+  overflow: hidden;
+  border-radius: 20px;
+
+  background: var(--privacy-walnut);
+}
+
+.tw-privacy-contact-image {
+  min-height: 255px;
+  position: relative;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(33, 26, 22, .04),
+      rgba(33, 26, 22, .08)
+    ),
+    url("/images/privacy/privacy-support.webp");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.tw-privacy-contact-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent 60%,
+    rgba(33, 26, 22, .55)
+  );
+}
+
+.tw-privacy-contact-content {
+  padding: 28px clamp(25px, 4vw, 55px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  color: #FFF8EF;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(168, 121, 41, .12),
+      transparent 40%
+    ),
+    #2B1D14;
+}
+
+.tw-privacy-contact-eyebrow {
+  color: #D7B879;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.tw-privacy-contact-content h2 {
+  margin: 8px 0;
+
+  color: #FFF8EF;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 3vw, 43px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tw-privacy-contact-content > p {
+  max-width: 480px;
+  margin: 0 0 20px;
+
+  color: #E7DACC;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.tw-privacy-contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tw-privacy-contact-button {
+  min-height: 48px;
+  padding: 10px 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: 1px solid rgba(214, 183, 125, .65);
+  border-radius: 30px;
+
+  color: #FFF8EF;
+  background: rgba(255,255,255,.025);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+.tw-privacy-contact-button:hover {
+  background: rgba(168, 121, 41, .2);
+  border-color: #D7B879;
+  transform: translateY(-2px);
+}
+
+.tw-privacy-contact-button svg {
+  color: #D7B879;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+/* =====================================
+   BOTTOM CONTACT
+===================================== */
+
+.tw-privacy-bottom {
+  width: min(1380px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 0 0 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.tw-privacy-bottom p {
+  margin: 0;
+  color: #77675A;
+  font-size: 13px;
+}
+
+.tw-privacy-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--privacy-gold);
+  font-size: 13px;
+  font-weight: 800;
+
+  transition: color .25s ease;
+}
+
+.tw-privacy-bottom a:hover {
+  color: var(--privacy-brown);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+
+  .tw-privacy-hero {
+    grid-template-columns: .9fr 1.1fr;
+  }
+
+  .tw-privacy-hero-content {
+    padding: 30px;
+  }
+
+  .tw-privacy-information,
+  .tw-privacy-details,
+  .tw-privacy-usage {
+    width: calc(100% - 40px);
+  }
+
+  .tw-privacy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tw-privacy-data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tw-privacy-usage-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tw-privacy-contact,
+  .tw-privacy-bottom {
+    width: calc(100% - 40px);
+  }
+
+  .tw-privacy-contact {
+    grid-template-columns: .7fr 1.3fr;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 640px) {
+
+  .tw-privacy-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tw-privacy-hero-content {
+    min-height: 235px;
+    padding: 28px 22px;
+  }
+
+  .tw-privacy-hero h1 {
+    font-size: 42px;
+  }
+
+  .tw-privacy-hero-content p {
+    font-size: 13px;
+  }
+
+  .tw-privacy-hero-image {
+    min-height: 205px;
+    background-position: center;
+  }
+
+  .tw-privacy-information,
+  .tw-privacy-details,
+  .tw-privacy-usage {
+    width: calc(100% - 32px);
+  }
+
+  .tw-privacy-information {
+    padding: 25px 0;
+  }
+
+  .tw-privacy-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tw-privacy-card {
+    min-height: 175px;
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .tw-privacy-icon-box {
+    width: 65px;
+    height: 65px;
+  }
+
+  .tw-privacy-icon-box svg {
+    width: 31px;
+    height: 31px;
+  }
+
+  .tw-privacy-card-content h2 {
+    font-size: 21px;
+  }
+
+  .tw-privacy-card-content p {
+    font-size: 12px;
+  }
+
+  .tw-privacy-details {
+    padding: 8px 0 25px;
+  }
+
+  .tw-privacy-data-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .tw-privacy-data-item {
+    min-height: 68px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .tw-privacy-data-item p {
+    font-size: 12px;
+  }
+
+  .tw-privacy-usage {
+    padding: 5px 0 28px;
+  }
+
+  .tw-privacy-usage-list {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .tw-privacy-usage-item {
+    min-height: 65px;
+    padding: 12px;
+  }
+
+  .tw-privacy-contact {
+    width: calc(100% - 32px);
+    margin-bottom: 22px;
+
+    grid-template-columns: 1fr;
+    border-radius: 15px;
+  }
+
+  .tw-privacy-contact-image {
+    min-height: 190px;
+  }
+
+  .tw-privacy-contact-image-overlay {
+    background: linear-gradient(
+      180deg,
+      transparent 65%,
+      rgba(33, 26, 22, .25)
+    );
+  }
+
+  .tw-privacy-contact-content {
+    padding: 25px 20px 28px;
+  }
+
+  .tw-privacy-contact-content h2 {
+    font-size: 33px;
+  }
+
+  .tw-privacy-contact-content > p {
+    font-size: 12px;
+  }
+
+  .tw-privacy-contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tw-privacy-contact-button {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+
+  .tw-privacy-bottom {
+    width: calc(100% - 32px);
+    padding-bottom: 25px;
+
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tw-privacy-page *,
+  .tw-privacy-page *::before,
+  .tw-privacy-page *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

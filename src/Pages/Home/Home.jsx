@@ -8,12 +8,15 @@ import ProfessionalsSection from '../../HomeComp/ProfessionalsSection/Profession
 import PromiseSection from '../../HomeComp/PromiseSection/PromiseSection'
 import LatestBlogs from '../../HomeComp/LatestBlogs/LatestBlogs'
 import FAQSection from '../../HomeComp/FAQSection/FAQSection'
+import BrandFilmSection from '../../HomeComp/BrandFilmSection/BrandFilmSection'
 
 const Home = () => {
   return (
     <>
     <HeroSection/>
     <WelcomeSection/>
+    <BrandFilmSection />
+
     <CollectionsSection/>
     <FeaturedProducts/>
     <WhyChooseUs/>

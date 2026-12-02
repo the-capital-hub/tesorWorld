@@ -34,6 +34,17 @@ import ProductDetails from "./Pages/ProductDetails/ProductDetails";
 import Wishlist from "./Pages/Wishlist/Wishlist";
 import Cart from "./Pages/Cart/Cart";
 import Contact from "./Pages/Contact/Contact";
+import Professionals from "./Pages/Professionals/Professionals";
+import GiftCards from "./Pages/GiftCards/GiftCards";
+import Journal from "./Pages/Journal/Journal";
+import Account from "./Pages/Account/Account";
+import BulkOrders from "./Pages/Professionals/BulkOrders/BulkOrders";
+import Architects from "./Pages/Professionals/Architects/Architects";
+import InteriorDesigners from "./Pages/Professionals/InteriorDesigners/InteriorDesigners";
+import FAQ from "./Pages/FAQ/FAQ";
+import ShippingPolicy from "./Pages/ShippingPolicy/ShippingPolicy";
+import ReturnsPolicy from "./Pages/ReturnsPolicy/ReturnsPolicy";
+import PrivacyPolicy from "./Pages/PrivacyPolicy/PrivacyPolicy";
 
 const App = () => {
   return (
@@ -91,6 +102,43 @@ const App = () => {
             element={<Wishlist />}
           />
           <Route path="/cart" element={<Cart />} />
+          <Route
+  path="/professionals"
+  element={<Professionals />}
+/>
+
+<Route
+  path="/professionals/interior-designers"
+  element={<InteriorDesigners />}
+/>
+
+<Route
+  path="/professionals/architects"
+  element={<Architects />}
+/>
+
+<Route
+  path="/professionals/bulk-orders"
+  element={<BulkOrders />}
+/>
+
+<Route path="/gift-cards" element={<GiftCards />} />
+<Route path="/blogs" element={<Journal />} />
+<Route path="/journal" element={<Journal />} />
+<Route path="/account" element={<Account />} />
+<Route path="/faq" element={<FAQ />} />
+<Route
+  path="/shipping-policy"
+  element={<ShippingPolicy />}
+/>
+<Route
+  path="/returns-policy"
+  element={<ReturnsPolicy />}
+/>
+<Route
+  path="/privacy-policy"
+  element={<PrivacyPolicy />}
+/>
         </Routes>
       </main>
 

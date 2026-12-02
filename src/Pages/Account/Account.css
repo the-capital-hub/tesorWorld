@@ -1,0 +1,1270 @@
+
+/* ==========================================
+   TESOR WORLD ACCOUNT
+   Modern Royal Fusion
+========================================== */
+
+.tw-account-page {
+  --acc-ivory: #f8f0e5;
+  --acc-cream: #fcf8f1;
+  --acc-dark: #291b12;
+  --acc-brown: #51331e;
+  --acc-gold: #ae741c;
+  --acc-light-gold: #e8c98e;
+  --acc-text: #35251a;
+  --acc-muted: #78695b;
+  --acc-border: #e8d9c6;
+
+  width: 100%;
+  min-height: 500px;
+  position: relative;
+  background: var(--acc-cream);
+  color: var(--acc-text);
+  font-family: "Manrope", sans-serif;
+}
+
+.tw-account-page *,
+.tw-account-page *::before,
+.tw-account-page *::after {
+  box-sizing: border-box;
+}
+
+.tw-account-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.tw-account-page button,
+.tw-account-page input,
+.tw-account-page textarea,
+.tw-account-page select {
+  font: inherit;
+}
+
+.tw-account-page button {
+  cursor: pointer;
+}
+
+.tw-account-page h1,
+.tw-account-page h2,
+.tw-account-page h3 {
+  font-family: "Playfair Display", serif;
+}
+
+.tw-account-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--acc-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   AUTH LAYOUT
+========================================== */
+
+.tw-account-auth {
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  background: var(--acc-ivory);
+}
+
+.tw-account-auth-visual {
+  min-height: 570px;
+  position: relative;
+  overflow: hidden;
+  background: var(--acc-dark);
+}
+
+.tw-account-auth-visual > img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.tw-account-auth-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(27, 16, 9, 0.12),
+    rgba(27, 16, 9, 0.18) 48%,
+    rgba(27, 16, 9, 0.85)
+  );
+}
+
+.tw-account-auth-brand {
+  position: absolute;
+  z-index: 1;
+  top: 25px;
+  left: 25px;
+  width: 115px;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 10px;
+  border: 1px solid rgba(219, 175, 92, 0.5);
+  background: rgba(36, 21, 11, 0.88);
+  color: #e8c16f;
+}
+
+.tw-account-brand-tree {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.tw-account-auth-brand strong {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.tw-account-auth-brand small {
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.tw-account-auth-caption {
+  position: absolute;
+  z-index: 1;
+  right: 8%;
+  bottom: 35px;
+  left: 8%;
+  color: #fff0d6;
+}
+
+.tw-account-auth-caption > span {
+  color: #dfbd80;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.tw-account-auth-caption h2 {
+  max-width: 400px;
+  margin: 10px 0 0;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.tw-account-auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 8%;
+}
+
+.tw-account-auth-mobile-brand {
+  display: none;
+}
+
+.tw-account-auth-form {
+  width: 100%;
+  max-width: 420px;
+}
+
+.tw-account-auth-form > h1 {
+  margin: 0 0 9px;
+  color: var(--acc-dark);
+  font-size: clamp(29px, 3.3vw, 37px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tw-account-auth-form > p {
+  margin: 0 0 22px;
+  color: var(--acc-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tw-account-auth-form form > label:not(.tw-account-terms) {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--acc-text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tw-account-field {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px;
+  border: 1px solid var(--acc-border);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--acc-gold);
+}
+
+.tw-account-field:focus-within {
+  border-color: var(--acc-gold);
+  box-shadow: 0 0 0 3px rgba(174, 116, 28, 0.09);
+}
+
+.tw-account-field > svg {
+  flex: 0 0 auto;
+  font-size: 16px;
+}
+
+.tw-account-field input {
+  width: 100%;
+  min-width: 0;
+  height: 41px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--acc-text);
+  font-size: 12px;
+}
+
+.tw-account-field input::placeholder {
+  color: #a09180;
+}
+
+.tw-account-field > button {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--acc-muted);
+  font-size: 16px;
+}
+
+.tw-account-forgot-link {
+  display: block;
+  margin: 8px 0 14px auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--acc-gold);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tw-account-forgot-link:hover {
+  color: var(--acc-dark);
+}
+
+.tw-account-submit {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 15px;
+  border: 1px solid var(--acc-dark);
+  border-radius: 5px;
+  background: linear-gradient(100deg, #3d2514, #21150e);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  transition: all 0.25s ease;
+}
+
+.tw-account-submit:hover {
+  border-color: var(--acc-gold);
+  background: var(--acc-gold);
+  color: #fff;
+}
+
+.tw-account-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 14px 0;
+  color: var(--acc-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.tw-account-terms input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  accent-color: var(--acc-gold);
+}
+
+.tw-account-auth-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 20px;
+  color: var(--acc-muted);
+  font-size: 12px;
+}
+
+.tw-account-auth-switch button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--acc-gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tw-account-auth-switch button:hover {
+  color: var(--acc-dark);
+}
+
+/* ==========================================
+   DASHBOARD LAYOUT
+========================================== */
+
+.tw-account-dashboard-page {
+  padding: 25px 4%;
+  background: #faf5ed;
+}
+
+.tw-account-dashboard-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 220px;
+  align-items: start;
+  gap: 20px;
+}
+
+/* SIDEBAR */
+
+.tw-account-sidebar {
+  padding: 17px 12px;
+  border: 1px solid var(--acc-border);
+  border-radius: 7px;
+  background: #fcf8f1;
+}
+
+.tw-account-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 3px 17px;
+  border-bottom: 1px solid var(--acc-border);
+}
+
+.tw-account-avatar {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e0c99e;
+  border-radius: 50%;
+  background: #f0dfc2;
+  color: var(--acc-brown);
+  font-size: 21px;
+}
+
+.tw-account-user > div:last-child {
+  min-width: 0;
+}
+
+.tw-account-user strong,
+.tw-account-user span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tw-account-user strong {
+  color: var(--acc-dark);
+  font-size: 12px;
+}
+
+.tw-account-user span {
+  margin-top: 4px;
+  color: var(--acc-muted);
+  font-size: 10px;
+}
+
+.tw-account-side-nav {
+  display: grid;
+  gap: 5px;
+  padding-top: 15px;
+}
+
+.tw-account-side-nav > button {
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--acc-text);
+  text-align: left;
+  font-size: 11px;
+  transition: all 0.2s ease;
+}
+
+.tw-account-side-nav > button > svg:first-child {
+  flex: 0 0 auto;
+  color: var(--acc-gold);
+  font-size: 16px;
+}
+
+.tw-account-side-nav > button:hover,
+.tw-account-side-nav > button.active {
+  background: #f0dfc2;
+  color: #593814;
+}
+
+.tw-account-side-arrow {
+  margin-left: auto;
+  font-size: 13px;
+  opacity: 0;
+}
+
+.tw-account-side-nav > button.active .tw-account-side-arrow {
+  opacity: 1;
+}
+
+.tw-account-side-nav > button.tw-account-logout {
+  margin-top: 8px;
+  border-top: 1px solid var(--acc-border);
+  border-radius: 0;
+  padding-top: 9px;
+  color: #9b4437;
+}
+
+/* MAIN CONTENT */
+
+.tw-account-content {
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.tw-account-page-heading {
+  margin-bottom: 18px;
+}
+
+.tw-account-page-heading h1 {
+  margin: 0;
+  color: var(--acc-dark);
+  font-size: 33px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.tw-account-page-heading p {
+  margin: 6px 0 0;
+  color: var(--acc-muted);
+  font-size: 12px;
+}
+
+/* STATS */
+
+.tw-account-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.tw-account-stats > div {
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 39px 1fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--acc-border);
+  border-radius: 6px;
+  background: #fcf8f1;
+}
+
+.tw-account-stats > div > span {
+  width: 37px;
+  height: 37px;
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1e0c3;
+  color: var(--acc-gold);
+  font-size: 18px;
+}
+
+.tw-account-stats strong {
+  color: var(--acc-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.tw-account-stats small {
+  margin-top: 4px;
+  color: var(--acc-muted);
+  font-size: 10px;
+}
+
+/* SECTION TITLES */
+
+.tw-account-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.tw-account-section-title h2 {
+  margin: 0;
+  color: var(--acc-dark);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.tw-account-section-title > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--acc-gold);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* EMPTY STATES */
+
+.tw-account-empty {
+  min-height: 205px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--acc-border);
+  border-radius: 7px;
+  background: #fcf8f1;
+  text-align: center;
+}
+
+.tw-account-empty > svg {
+  color: var(--acc-gold);
+  font-size: 30px;
+}
+
+.tw-account-empty h3 {
+  margin: 9px 0 5px;
+  color: var(--acc-dark);
+  font-size: 21px;
+}
+
+.tw-account-empty p {
+  margin: 0;
+  color: var(--acc-muted);
+  font-size: 12px;
+}
+
+.tw-account-empty > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 15px;
+  border-radius: 4px;
+  background: var(--acc-gold);
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ORDER LIST */
+
+.tw-account-order-list {
+  overflow: hidden;
+  border: 1px solid var(--acc-border);
+  border-radius: 6px;
+  background: #fcf8f1;
+}
+
+.tw-account-order-row {
+  min-height: 63px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--acc-border);
+}
+
+.tw-account-order-row:last-child {
+  border-bottom: 0;
+}
+
+.tw-account-order-row > div {
+  display: grid;
+  gap: 5px;
+}
+
+.tw-account-order-row strong {
+  color: var(--acc-dark);
+  font-size: 11px;
+}
+
+.tw-account-order-row span {
+  color: var(--acc-muted);
+  font-size: 10px;
+}
+
+.tw-account-status {
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f4e5c7;
+  color: #80551d !important;
+  font-size: 10px !important;
+  font-weight: 800;
+}
+
+/* ORDER FILTERS */
+
+.tw-account-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 15px;
+}
+
+.tw-account-filter-tabs button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--acc-border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--acc-muted);
+  font-size: 11px;
+}
+
+.tw-account-filter-tabs button.active,
+.tw-account-filter-tabs button:hover {
+  border-color: var(--acc-gold);
+  background: var(--acc-gold);
+  color: #fff;
+}
+
+/* WISHLIST */
+
+.tw-account-wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.tw-account-wishlist-card {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  padding: 9px;
+  border: 1px solid var(--acc-border);
+  border-radius: 6px;
+  background: #fcf8f1;
+}
+
+.tw-account-wishlist-card > a {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f0e4d3;
+}
+
+.tw-account-wishlist-card > a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.tw-account-wishlist-card > a:hover img {
+  transform: scale(1.05);
+}
+
+.tw-account-wishlist-card > span {
+  display: block;
+  margin-top: 9px;
+  color: var(--acc-gold);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.tw-account-wishlist-card h3 {
+  min-height: 39px;
+  margin: 5px 0;
+  color: var(--acc-dark);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.tw-account-wishlist-card > strong {
+  display: block;
+  color: var(--acc-dark);
+  font-size: 12px;
+}
+
+.tw-account-remove {
+  width: 29px;
+  height: 29px;
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  right: 15px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff9f1;
+  color: #a34335;
+  font-size: 14px;
+}
+
+.tw-account-add-cart {
+  width: 100%;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--acc-dark);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tw-account-add-cart:hover {
+  background: var(--acc-gold);
+}
+
+/* ADDRESSES */
+
+.tw-account-address-heading {
+  align-items: flex-start;
+}
+
+.tw-account-add-address {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--acc-gold);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--acc-gold);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tw-account-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tw-account-address-card {
+  padding: 15px;
+  border: 1px solid var(--acc-border);
+  border-radius: 6px;
+  background: #fcf8f1;
+}
+
+.tw-account-address-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.tw-account-address-card-top > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--acc-gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tw-account-address-card-top small {
+  padding: 4px 7px;
+  border-radius: 3px;
+  background: #efe0c4;
+  color: #77501c;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.tw-account-address-card h3 {
+  margin: 0 0 7px;
+  color: var(--acc-dark);
+  font-size: 19px;
+}
+
+.tw-account-address-card p {
+  margin: 4px 0;
+  color: var(--acc-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.tw-account-address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--acc-border);
+}
+
+.tw-account-address-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--acc-gold);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.tw-account-address-actions button.delete {
+  color: #a34335;
+}
+
+/* FORM CARDS */
+
+.tw-account-form-card {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 19px;
+  border: 1px solid var(--acc-border);
+  border-radius: 6px;
+  background: #fcf8f1;
+}
+
+.tw-account-form-card h3 {
+  margin: 0 0 7px;
+  color: var(--acc-dark);
+  font-size: 21px;
+}
+
+.tw-account-form-card > label {
+  margin-top: 5px;
+  color: var(--acc-text);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tw-account-form-card > input,
+.tw-account-form-card > textarea,
+.tw-account-form-card > select {
+  width: 100%;
+  min-height: 41px;
+  padding: 9px 11px;
+  border: 1px solid var(--acc-border);
+  border-radius: 4px;
+  outline: 0;
+  background: #fffdf9;
+  color: var(--acc-text);
+  font-size: 12px;
+}
+
+.tw-account-form-card > textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.tw-account-form-card > input:focus,
+.tw-account-form-card > textarea:focus,
+.tw-account-form-card > select:focus {
+  border-color: var(--acc-gold);
+  box-shadow: 0 0 0 3px rgba(174, 116, 28, 0.08);
+}
+
+.tw-account-form-card > .tw-account-submit {
+  margin-top: 8px;
+}
+
+.tw-account-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.tw-account-form-actions .tw-account-submit {
+  width: auto;
+  flex: 1;
+}
+
+.tw-account-cancel {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--acc-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--acc-muted);
+  font-size: 11px;
+}
+
+.tw-account-profile-avatar {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 7px;
+  border: 1px solid #dfc79b;
+  border-radius: 50%;
+  background: #f1e1c8;
+  color: var(--acc-brown);
+  font-size: 27px;
+}
+
+/* PROMO PANEL */
+
+.tw-account-promo {
+  min-height: 310px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--acc-dark);
+}
+
+.tw-account-promo > img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+
+.tw-account-promo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 18, 10, 0.38),
+    rgba(30, 18, 10, 0.84)
+  );
+}
+
+.tw-account-promo > div {
+  position: absolute;
+  z-index: 1;
+  right: 15px;
+  bottom: 19px;
+  left: 15px;
+  color: #fff;
+}
+
+.tw-account-promo > div > span {
+  color: #e4c28b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.tw-account-promo h2 {
+  margin: 7px 0;
+  color: #f6e5c9;
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.tw-account-promo p {
+  margin: 0;
+  color: #eee0cf;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.tw-account-promo a {
+  width: fit-content;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 0 12px;
+  border: 1px solid #d5a64e;
+  border-radius: 4px;
+  color: #f4d38d;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tw-account-promo a:hover {
+  background: var(--acc-gold);
+  color: #fff;
+}
+
+/* ==========================================
+   TOAST
+========================================== */
+
+.tw-account-toast {
+  position: fixed;
+  z-index: 10000;
+  right: 20px;
+  bottom: 20px;
+  max-width: min(420px, calc(100% - 30px));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 15px;
+  border: 1px solid #d8c39f;
+  border-radius: 5px;
+  background: #382519;
+  color: #fff4df;
+  box-shadow: 0 8px 25px rgba(31, 20, 12, 0.2);
+  font-size: 12px;
+}
+
+.tw-account-toast > svg {
+  flex: 0 0 auto;
+  color: #e7bd70;
+}
+
+.tw-account-toast button {
+  display: grid;
+  place-items: center;
+  margin-left: 4px;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .tw-account-dashboard-layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .tw-account-promo {
+    display: none;
+  }
+
+  .tw-account-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .tw-account-auth {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .tw-account-auth-visual {
+    display: none;
+  }
+
+  .tw-account-auth-panel {
+    min-height: 550px;
+    padding: 25px 6%;
+  }
+
+  .tw-account-auth-mobile-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    color: var(--acc-brown);
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .tw-account-auth-mobile-brand span {
+    color: var(--acc-gold);
+    font-size: 27px;
+  }
+
+  .tw-account-auth-form {
+    max-width: 460px;
+  }
+
+  .tw-account-dashboard-page {
+    padding: 17px 4%;
+  }
+
+  .tw-account-dashboard-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tw-account-sidebar {
+    padding: 10px;
+  }
+
+  .tw-account-user {
+    padding-bottom: 10px;
+  }
+
+  .tw-account-side-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 7px;
+    padding: 11px 0 3px;
+  }
+
+  .tw-account-side-nav > button {
+    min-width: max-content;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--acc-border);
+    border-radius: 4px;
+    font-size: 11px;
+  }
+
+  .tw-account-side-nav > button.tw-account-logout {
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--acc-border);
+    border-radius: 4px;
+  }
+
+  .tw-account-side-arrow {
+    display: none;
+  }
+
+  .tw-account-page-heading h1 {
+    font-size: 29px;
+  }
+
+  .tw-account-stats {
+    gap: 8px;
+  }
+
+  .tw-account-stats > div {
+    min-height: 75px;
+    padding: 8px;
+  }
+
+  .tw-account-order-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .tw-account-order-row > strong:last-child {
+    grid-column: 2;
+  }
+
+  .tw-account-wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tw-account-address-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tw-account-address-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tw-account-add-address {
+    width: fit-content;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 430px) {
+  .tw-account-auth-panel {
+    padding: 23px 5%;
+  }
+
+  .tw-account-auth-form > h1 {
+    font-size: 29px;
+  }
+
+  .tw-account-stats > div {
+    grid-template-columns: 32px 1fr;
+    column-gap: 6px;
+  }
+
+  .tw-account-stats > div > span {
+    width: 31px;
+    height: 31px;
+    font-size: 15px;
+  }
+
+  .tw-account-stats strong {
+    font-size: 20px;
+  }
+
+  .tw-account-stats small {
+    font-size: 10px;
+  }
+
+  .tw-account-section-title h2 {
+    font-size: 20px;
+  }
+
+  .tw-account-wishlist-grid {
+    gap: 9px;
+  }
+
+  .tw-account-wishlist-card {
+    padding: 7px;
+  }
+
+  .tw-account-wishlist-card h3 {
+    font-size: 14px;
+  }
+
+  .tw-account-filter-tabs {
+    gap: 5px;
+  }
+
+  .tw-account-filter-tabs button {
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .tw-account-form-card {
+    padding: 13px;
+  }
+}

@@ -1,0 +1,627 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap");
+
+/* =====================================
+   SHIPPING PAGE BASE
+===================================== */
+
+.tw-shipping-page {
+  --shipping-ivory: #F7F0E6;
+  --shipping-cream: #FBF7F0;
+  --shipping-walnut: #211A16;
+  --shipping-brown: #49301F;
+  --shipping-gold: #A87929;
+  --shipping-border: rgba(168, 121, 41, 0.24);
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--shipping-walnut);
+  background: var(--shipping-cream);
+  font-family: "Manrope", sans-serif;
+}
+
+.tw-shipping-page *,
+.tw-shipping-page *::before,
+.tw-shipping-page *::after {
+  box-sizing: border-box;
+}
+
+.tw-shipping-page a {
+  text-decoration: none;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.tw-shipping-hero {
+  min-height: 325px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  background: #F0E2CE;
+}
+
+.tw-shipping-hero-content {
+  padding: 35px clamp(25px, 5vw, 80px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(255,255,255,.7),
+      transparent 50%
+    ),
+    linear-gradient(
+      110deg,
+      #F4E9D9,
+      #F7EBDD
+    );
+}
+
+.tw-shipping-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  color: var(--shipping-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.tw-shipping-eyebrow-line {
+  width: 55px;
+  height: 2px;
+  background: var(--shipping-gold);
+}
+
+.tw-shipping-hero h1 {
+  margin: 16px 0 12px;
+
+  color: var(--shipping-brown);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  line-height: 1.07;
+}
+
+.tw-shipping-gold-line {
+  width: 55px;
+  height: 2px;
+  margin: 3px 0 15px;
+  background: var(--shipping-gold);
+}
+
+.tw-shipping-hero-content p {
+  max-width: 450px;
+  margin: 0;
+
+  color: #4F4136;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.tw-shipping-hero-image {
+  min-height: 325px;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(48, 30, 16, .04),
+      transparent
+    ),
+    url("/images/shipping/shipping-hero.webp");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* =====================================
+   INFORMATION SECTION
+===================================== */
+
+.tw-shipping-information {
+  width: min(1380px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 38px 0 30px;
+}
+
+.tw-shipping-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* =====================================
+   INFORMATION CARDS
+===================================== */
+
+.tw-shipping-card {
+  min-height: 160px;
+  padding: 20px;
+
+  display: grid;
+  grid-template-columns: 105px 2px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+
+  border: 1px solid var(--shipping-border);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #FBF5EC,
+      #F8EEE1
+    );
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.tw-shipping-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 121, 41, .48);
+  box-shadow: 0 12px 30px rgba(70, 44, 22, .07);
+}
+
+/* ICON BOX */
+
+.tw-shipping-icon-box {
+  width: 105px;
+  height: 105px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 17px;
+
+  color: var(--shipping-gold);
+  background: #F3E5D1;
+}
+
+.tw-shipping-icon-box svg {
+  width: 43px;
+  height: 43px;
+  stroke-width: 1.5;
+}
+
+/* CARD DIVIDER */
+
+.tw-shipping-card-divider {
+  width: 2px;
+  height: 75px;
+  background: var(--shipping-gold);
+}
+
+/* CARD CONTENT */
+
+.tw-shipping-card-content {
+  min-width: 0;
+}
+
+.tw-shipping-card-number {
+  display: none;
+  color: var(--shipping-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.tw-shipping-card h2 {
+  margin: 0 0 7px;
+
+  color: var(--shipping-brown);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tw-shipping-card-content > p {
+  margin: 0;
+  color: #4F4136;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* DISPATCH LIST */
+
+.tw-shipping-timeline {
+  margin: 0;
+  padding-left: 18px;
+
+  color: #4F4136;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.tw-shipping-timeline li {
+  padding-left: 2px;
+  margin: 3px 0;
+}
+
+.tw-shipping-timeline li::marker {
+  color: var(--shipping-gold);
+}
+
+.tw-shipping-timeline strong {
+  color: var(--shipping-walnut);
+  font-weight: 800;
+}
+
+/* =====================================
+   DELIVERY SUPPORT BANNER
+===================================== */
+
+.tw-shipping-support {
+  width: min(1380px, calc(100% - 64px));
+  min-height: 255px;
+  margin: 0 auto 25px;
+
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+
+  overflow: hidden;
+  border-radius: 20px;
+
+  background: var(--shipping-walnut);
+}
+
+/* SUPPORT IMAGE */
+
+.tw-shipping-support-image {
+  min-height: 255px;
+
+  position: relative;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(33, 26, 22, .04),
+      rgba(33, 26, 22, .08)
+    ),
+    url("/images/shipping/delivery-support.webp");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.tw-shipping-support-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 60%,
+      rgba(33, 26, 22, .55)
+    );
+}
+
+/* SUPPORT CONTENT */
+
+.tw-shipping-support-content {
+  padding: 28px clamp(25px, 4vw, 55px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  color: #FFF8EF;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(168, 121, 41, .12),
+      transparent 40%
+    ),
+    #2B1D14;
+}
+
+.tw-shipping-support-eyebrow {
+  color: #D7B879;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.tw-shipping-support-content h2 {
+  margin: 8px 0;
+
+  color: #FFF8EF;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 3vw, 43px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tw-shipping-support-content > p {
+  max-width: 480px;
+  margin: 0 0 20px;
+
+  color: #E7DACC;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* SUPPORT CONTACT BUTTONS */
+
+.tw-shipping-support-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tw-shipping-contact-button {
+  min-height: 48px;
+  padding: 10px 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: 1px solid rgba(214, 183, 125, .65);
+  border-radius: 30px;
+
+  color: #FFF8EF;
+  background: rgba(255,255,255,.025);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+.tw-shipping-contact-button:hover {
+  background: rgba(168, 121, 41, .2);
+  border-color: #D7B879;
+  transform: translateY(-2px);
+}
+
+.tw-shipping-contact-button svg {
+  color: #D7B879;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+/* =====================================
+   BOTTOM CONTACT
+===================================== */
+
+.tw-shipping-bottom {
+  width: min(1380px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 0 0 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.tw-shipping-bottom p {
+  margin: 0;
+  color: #77675A;
+  font-size: 13px;
+}
+
+.tw-shipping-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--shipping-gold);
+  font-size: 13px;
+  font-weight: 800;
+
+  transition: color .25s ease;
+}
+
+.tw-shipping-bottom a:hover {
+  color: var(--shipping-brown);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+
+  .tw-shipping-hero {
+    grid-template-columns: .9fr 1.1fr;
+  }
+
+  .tw-shipping-hero-content {
+    padding: 30px;
+  }
+
+  .tw-shipping-information {
+    width: calc(100% - 40px);
+  }
+
+  .tw-shipping-card {
+    grid-template-columns: 78px 2px minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px;
+  }
+
+  .tw-shipping-icon-box {
+    width: 78px;
+    height: 78px;
+  }
+
+  .tw-shipping-icon-box svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tw-shipping-card h2 {
+    font-size: 21px;
+  }
+
+  .tw-shipping-support {
+    width: calc(100% - 40px);
+    grid-template-columns: .7fr 1.3fr;
+  }
+
+  .tw-shipping-bottom {
+    width: calc(100% - 40px);
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 640px) {
+
+  .tw-shipping-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tw-shipping-hero-content {
+    min-height: 235px;
+    padding: 28px 22px;
+  }
+
+  .tw-shipping-hero h1 {
+    font-size: 39px;
+  }
+
+  .tw-shipping-hero-content p {
+    font-size: 13px;
+  }
+
+  .tw-shipping-hero-image {
+    min-height: 205px;
+    background-position: center;
+  }
+
+  .tw-shipping-information {
+    width: calc(100% - 32px);
+    padding: 25px 0;
+  }
+
+  .tw-shipping-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tw-shipping-card {
+    min-height: 135px;
+    padding: 15px;
+
+    grid-template-columns: 72px 2px minmax(0, 1fr);
+    gap: 12px;
+
+    border-radius: 13px;
+  }
+
+  .tw-shipping-icon-box {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+  }
+
+  .tw-shipping-icon-box svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tw-shipping-card-divider {
+    height: 65px;
+  }
+
+  .tw-shipping-card h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+  }
+
+  .tw-shipping-card-content > p {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .tw-shipping-timeline {
+    font-size: 12px;
+  }
+
+  .tw-shipping-support {
+    width: calc(100% - 32px);
+    margin-bottom: 22px;
+
+    grid-template-columns: 1fr;
+    border-radius: 15px;
+  }
+
+  .tw-shipping-support-image {
+    min-height: 190px;
+  }
+
+  .tw-shipping-support-image-overlay {
+    background: linear-gradient(
+      180deg,
+      transparent 65%,
+      rgba(33, 26, 22, .25)
+    );
+  }
+
+  .tw-shipping-support-content {
+    padding: 25px 20px 28px;
+  }
+
+  .tw-shipping-support-content h2 {
+    font-size: 32px;
+  }
+
+  .tw-shipping-support-content > p {
+    font-size: 12px;
+  }
+
+  .tw-shipping-support-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tw-shipping-contact-button {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+
+  .tw-shipping-bottom {
+    width: calc(100% - 32px);
+    padding-bottom: 25px;
+
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tw-shipping-page *,
+  .tw-shipping-page *::before,
+  .tw-shipping-page *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

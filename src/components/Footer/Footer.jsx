@@ -27,7 +27,7 @@ import "./Footer.css";
 const exploreLinks = [
   { name: "Home", path: "/" },
   { name: "About Us", path: "/about" },
-  { name: "Our Story", path: "/about" },
+  { name: "Our Story", path: "/our-story" },
   { name: "Shop Now", path: "/shop" },
   { name: "Gift Cards", path: "/gift-cards" },
   { name: "Blogs", path: "/blogs" },
@@ -63,6 +63,7 @@ const supportLinks = [
   { name: "Shipping & Delivery", path: "/shipping-policy" },
   { name: "Returns & Refunds", path: "/returns-policy" },
   { name: "Privacy Policy", path: "/privacy-policy" },
+  { name: "Terms & Conditions", path: "/terms-conditions" },
   { name: "Customer Support", path: "/contact" },
 ];
 

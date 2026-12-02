@@ -1218,9 +1218,10 @@ const categories = [
   ...tablewareProducts,
   ...wallpaperProducts,
   ...paintingProducts,
-  
+  ...woodenFlooringProducts,
   ...mattressProducts,
 ];
+
 
 // ==========================================
 // GENERATE CENTRAL PRODUCT DATA

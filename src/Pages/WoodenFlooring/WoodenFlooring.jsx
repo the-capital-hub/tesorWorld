@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   FiHeart,
@@ -8,17 +8,28 @@ import {
   FiPhone,
   FiCalendar,
   FiSliders,
+  FiX,
 } from "react-icons/fi";
+
 import productData from "../ProductDetails/productData";
 import "./WoodenFlooring.css";
 
-const products = productData
-  .filter((product) => product.category === "Wooden Flooring")
-  .map((product) => ({
-    ...product,
-    ...product.filters,
-    image: product.images?.[0],
-  }));
+// Add your WhatsApp number with country code.
+// Example: 919886048525
+const WHATSAPP_NUMBER = "919886048525";
+
+const FALLBACK_IMAGE =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450">
+      <rect width="100%" height="100%" fill="#f3eee5"/>
+      <text x="50%" y="50%" text-anchor="middle"
+        dominant-baseline="middle" fill="#806b50"
+        font-family="Arial" font-size="22">
+        TESOR WORLD
+      </text>
+    </svg>
+  `);
 
 const groups = [
   {
@@ -76,7 +87,82 @@ const gallery = [
   "/images/wooden-flooring/gallery/flooring-home-4.webp",
 ];
 
-const WHATSAPP_NUMBER = "";
+// Normalize values to make filters case-insensitive.
+const normalize = (value) =>
+  String(value ?? "").trim().toLowerCase();
+
+// Read filter values from product data.
+const getFilterValue = (product, key) => {
+  const filterData = product.filters || {};
+
+  if (key === "category") {
+    return (
+      filterData.category ||
+      product.subCategory ||
+      product.flooringType ||
+      product.type ||
+      ""
+    );
+  }
+
+  if (key === "material") {
+    return filterData.material || product.material || "";
+  }
+
+  if (key === "finish") {
+    return filterData.finish || product.finish || "";
+  }
+
+  if (key === "colour") {
+    return (
+      filterData.colour ||
+      filterData.color ||
+      product.colour ||
+      product.color ||
+      ""
+    );
+  }
+
+  return "";
+};
+
+// Only show products belonging to Wooden Flooring.
+const products = (Array.isArray(productData) ? productData : [])
+  .filter(
+    (product) =>
+      normalize(product.category) === normalize("Wooden Flooring")
+  )
+  .map((product, index) => {
+    const filterData = product.filters || {};
+
+    return {
+      ...product,
+      ...filterData,
+      id: product.id ?? product.slug ?? `wooden-flooring-${index}`,
+      name: product.name || product.title || "Wooden Flooring",
+      slug: product.slug || product.id,
+      image:
+        product.images?.[0] ||
+        product.image ||
+        product.thumbnail ||
+        FALLBACK_IMAGE,
+      category: getFilterValue(product, "category"),
+      material: getFilterValue(product, "material"),
+      finish: getFilterValue(product, "finish"),
+      colour: getFilterValue(product, "colour"),
+    };
+  });
+
+const getInitialWishlist = () => {
+  try {
+    const saved = localStorage.getItem("tesorWishlist");
+    const parsed = saved ? JSON.parse(saved) : [];
+
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
 
 export default function WoodenFlooring() {
   const [filters, setFilters] = useState({
@@ -96,30 +182,66 @@ export default function WoodenFlooring() {
     Colour: true,
   });
 
-  const [wishlist, setWishlist] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("tesorWishlist")) || [];
-    } catch {
-      return [];
-    }
-  });
+  const [wishlist, setWishlist] = useState(getInitialWishlist);
+
+  // Keep wishlist synchronized with other pages/components.
+  useEffect(() => {
+    const syncWishlist = () => {
+      setWishlist(getInitialWishlist());
+    };
+
+    window.addEventListener("storage", syncWishlist);
+    window.addEventListener("tesorWishlistUpdated", syncWishlist);
+
+    return () => {
+      window.removeEventListener("storage", syncWishlist);
+      window.removeEventListener("tesorWishlistUpdated", syncWishlist);
+    };
+  }, []);
 
   const toggleFilter = (key, value) => {
-    setFilters((old) => ({
-      ...old,
-      [key]: old[key].includes(value)
-        ? old[key].filter((item) => item !== value)
-        : [...old[key], value],
-    }));
+    setFilters((previous) => {
+      const selected = previous[key];
+
+      const updated = selected.some(
+        (item) => normalize(item) === normalize(value)
+      )
+        ? selected.filter(
+            (item) => normalize(item) !== normalize(value)
+          )
+        : [...selected, value];
+
+      return {
+        ...previous,
+        [key]: updated,
+      };
+    });
+  };
+
+  const clearFilters = () => {
+    setFilters({
+      category: [],
+      material: [],
+      finish: [],
+      colour: [],
+    });
   };
 
   const toggleWishlist = (id) => {
-    setWishlist((old) => {
-      const updated = old.includes(id)
-        ? old.filter((item) => item !== id)
-        : [...old, id];
+    setWishlist((previous) => {
+      const updated = previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id];
 
-      localStorage.setItem("tesorWishlist", JSON.stringify(updated));
+      try {
+        localStorage.setItem(
+          "tesorWishlist",
+          JSON.stringify(updated)
+        );
+      } catch (error) {
+        console.error("Unable to save wishlist:", error);
+      }
+
       window.dispatchEvent(new Event("tesorWishlistUpdated"));
 
       return updated;
@@ -127,17 +249,19 @@ export default function WoodenFlooring() {
   };
 
   const filteredProducts = useMemo(() => {
-    let result = products.filter(
-      (product) =>
-        (!filters.category.length ||
-          filters.category.includes(product.category)) &&
-        (!filters.material.length ||
-          filters.material.includes(product.material)) &&
-        (!filters.finish.length ||
-          filters.finish.includes(product.finish)) &&
-        (!filters.colour.length ||
-          filters.colour.includes(product.colour))
-    );
+    let result = products.filter((product) => {
+      return Object.entries(filters).every(([key, selectedValues]) => {
+        if (!selectedValues.length) return true;
+
+        const productValue = normalize(
+          getFilterValue(product, key)
+        );
+
+        return selectedValues.some(
+          (selected) => normalize(selected) === productValue
+        );
+      });
+    });
 
     if (sort === "az") {
       result = [...result].sort((a, b) =>
@@ -154,15 +278,6 @@ export default function WoodenFlooring() {
     return result;
   }, [filters, sort]);
 
-  const clearFilters = () => {
-    setFilters({
-      category: [],
-      material: [],
-      finish: [],
-      colour: [],
-    });
-  };
-
   const enquire = (message) => {
     const phone = WHATSAPP_NUMBER.replace(/\D/g, "");
 
@@ -173,25 +288,32 @@ export default function WoodenFlooring() {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  const toggleGroup = (label) => {
+    setExpanded((previous) => ({
+      ...previous,
+      [label]: !previous[label],
+    }));
+  };
+
   const renderSidebar = () => (
     <div className="wf-sidebar-inner">
       <div className="wf-filter-heading">
         <h3>Filter Products</h3>
-        <button onClick={clearFilters}>Clear All</button>
+        <button type="button" onClick={clearFilters}>
+          Clear All
+        </button>
       </div>
 
       {groups.map((group) => (
         <div className="wf-filter-group" key={group.key}>
           <button
+            type="button"
             className="wf-filter-title"
-            onClick={() =>
-              setExpanded((old) => ({
-                ...old,
-                [group.label]: !old[group.label],
-              }))
-            }
+            aria-expanded={!!expanded[group.label]}
+            onClick={() => toggleGroup(group.label)}
           >
             {group.label}
+
             <FiChevronDown
               className={
                 expanded[group.label] ? "wf-chevron-open" : ""
@@ -205,9 +327,15 @@ export default function WoodenFlooring() {
                 <label className="wf-checkbox" key={option}>
                   <input
                     type="checkbox"
-                    checked={filters[group.key].includes(option)}
-                    onChange={() => toggleFilter(group.key, option)}
+                    checked={filters[group.key].some(
+                      (item) =>
+                        normalize(item) === normalize(option)
+                    )}
+                    onChange={() =>
+                      toggleFilter(group.key, option)
+                    }
                   />
+
                   <span className="wf-checkmark" />
                   <span>{option}</span>
                 </label>
@@ -219,17 +347,17 @@ export default function WoodenFlooring() {
 
       <div className="wf-filter-group">
         <button
+          type="button"
           className="wf-filter-title"
-          onClick={() =>
-            setExpanded((old) => ({
-              ...old,
-              Colour: !old.Colour,
-            }))
-          }
+          aria-expanded={!!expanded.Colour}
+          onClick={() => toggleGroup("Colour")}
         >
           Colour
+
           <FiChevronDown
-            className={expanded.Colour ? "wf-chevron-open" : ""}
+            className={
+              expanded.Colour ? "wf-chevron-open" : ""
+            }
           />
         </button>
 
@@ -240,12 +368,23 @@ export default function WoodenFlooring() {
                 key={colour.name}
                 type="button"
                 title={colour.name}
-                aria-label={colour.name}
+                aria-label={`Filter by ${colour.name}`}
+                aria-pressed={filters.colour.some(
+                  (item) =>
+                    normalize(item) === normalize(colour.name)
+                )}
                 className={`wf-colour-swatch ${
-                  filters.colour.includes(colour.name) ? "selected" : ""
+                  filters.colour.some(
+                    (item) =>
+                      normalize(item) === normalize(colour.name)
+                  )
+                    ? "selected"
+                    : ""
                 }`}
                 style={{ backgroundColor: colour.hex }}
-                onClick={() => toggleFilter("colour", colour.name)}
+                onClick={() =>
+                  toggleFilter("colour", colour.name)
+                }
               />
             ))}
           </div>
@@ -314,7 +453,11 @@ export default function WoodenFlooring() {
       {/* PRODUCTS */}
       <section className="wf-products-section" id="wf-products">
         <div className="wf-mobile-filter-bar">
-          <button onClick={() => setMobileFilter(!mobileFilter)}>
+          <button
+            type="button"
+            onClick={() => setMobileFilter((previous) => !previous)}
+            aria-expanded={mobileFilter}
+          >
             <FiSliders /> Filters
           </button>
 
@@ -326,6 +469,18 @@ export default function WoodenFlooring() {
             mobileFilter ? "wf-sidebar-visible" : ""
           }`}
         >
+          <div className="wf-mobile-filter-header">
+            <strong>Product Filters</strong>
+
+            <button
+              type="button"
+              aria-label="Close filters"
+              onClick={() => setMobileFilter(false)}
+            >
+              <FiX />
+            </button>
+          </div>
+
           {renderSidebar()}
         </aside>
 
@@ -334,6 +489,7 @@ export default function WoodenFlooring() {
             <div>
               <h2>Wooden Flooring Collection</h2>
               <p>Explore flooring styles for beautiful spaces.</p>
+
               <p className="wf-result-count">
                 Showing {filteredProducts.length} products
               </p>
@@ -345,7 +501,7 @@ export default function WoodenFlooring() {
               <select
                 id="wf-sort"
                 value={sort}
-                onChange={(e) => setSort(e.target.value)}
+                onChange={(event) => setSort(event.target.value)}
               >
                 <option value="featured">Featured</option>
                 <option value="az">Name: A to Z</option>
@@ -357,13 +513,20 @@ export default function WoodenFlooring() {
           {filteredProducts.length > 0 ? (
             <div className="wf-product-grid">
               {filteredProducts.map((product) => (
-                <article className="wf-product-card" key={product.id}>
+                <article
+                  className="wf-product-card"
+                  key={product.id}
+                >
                   <div className="wf-product-image">
                     <Link to={`/product/${product.slug}`}>
                       <img
                         src={product.image}
                         alt={product.name}
                         loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = FALLBACK_IMAGE;
+                        }}
                       />
                     </Link>
 
@@ -373,7 +536,12 @@ export default function WoodenFlooring() {
                         wishlist.includes(product.id) ? "active" : ""
                       }`}
                       onClick={() => toggleWishlist(product.id)}
-                      aria-label={`Add ${product.name} to wishlist`}
+                      aria-label={
+                        wishlist.includes(product.id)
+                          ? `Remove ${product.name} from wishlist`
+                          : `Add ${product.name} to wishlist`
+                      }
+                      aria-pressed={wishlist.includes(product.id)}
                     >
                       <FiHeart />
                     </button>
@@ -393,6 +561,7 @@ export default function WoodenFlooring() {
 
                   <div className="wf-product-info">
                     <span>{product.material}</span>
+
                     <h3>{product.name}</h3>
 
                     <Link
@@ -408,10 +577,15 @@ export default function WoodenFlooring() {
           ) : (
             <div className="wf-empty-state">
               <h3>No products found</h3>
+
               <p>
-                Try changing your filters to explore more flooring options.
+                Try changing your filters to explore more flooring
+                options.
               </p>
-              <button onClick={clearFilters}>Clear Filters</button>
+
+              <button type="button" onClick={clearFilters}>
+                Clear Filters
+              </button>
             </div>
           )}
         </div>
@@ -427,8 +601,9 @@ export default function WoodenFlooring() {
           <h2>Flooring that Builds Beautiful Homes</h2>
 
           <p>
-            From natural wood to modern engineered solutions, our flooring
-            combines aesthetic appeal, strength and long term performance.
+            From natural wood to modern engineered solutions, our
+            flooring combines aesthetic appeal, strength and long term
+            performance.
           </p>
 
           <a href="#wf-gallery" className="wf-primary-btn">
@@ -452,6 +627,10 @@ export default function WoodenFlooring() {
                 src={image}
                 alt={`Wooden flooring interior ${index + 1}`}
                 loading="lazy"
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = FALLBACK_IMAGE;
+                }}
               />
             </div>
           ))}
@@ -464,13 +643,14 @@ export default function WoodenFlooring() {
           <h2>Need Help Choosing Wooden Flooring?</h2>
 
           <p>
-            Our flooring experts can help you find the perfect wooden flooring
-            for your space, style and lifestyle.
+            Our flooring experts can help you find the perfect wooden
+            flooring for your space, style and lifestyle.
           </p>
         </div>
 
         <div className="wf-contact-actions">
           <button
+            type="button"
             className="wf-outline-btn"
             onClick={() =>
               enquire(
@@ -482,6 +662,7 @@ export default function WoodenFlooring() {
           </button>
 
           <button
+            type="button"
             className="wf-dark-btn"
             onClick={() =>
               enquire(

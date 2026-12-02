@@ -71,7 +71,7 @@ const products = [
     fragrance: "Citrus",
     format: "Accessory",
     style: "Contemporary",
-    image: "/images/home-fragrances/products/candle-stand.webp",
+    image: "/images/home-fragrances/products/aroma-diffuser.webp",
   },
   {
     id: 408,
@@ -80,7 +80,7 @@ const products = [
     fragrance: "Floral",
     format: "Incense",
     style: "Traditional",
-    image: "/images/home-fragrances/products/incense-collection.webp",
+    image: "/images/home-fragrances/products/incense-holder.webp",
   },
 ];
 

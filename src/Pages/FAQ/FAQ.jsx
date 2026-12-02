@@ -89,8 +89,8 @@ export default function FAQ() {
           <span className="tw-faq-gold-rule" />
 
           <p>
-            Find quick answers to common questions
-            about our products, orders, delivery and more.
+            Find answers about our products, bulk orders, customisation,
+            delivery, store locations and customer support.
           </p>
         </div>
 

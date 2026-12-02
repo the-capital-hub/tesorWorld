@@ -28,7 +28,7 @@
       rgba(43, 27, 15, .74) 37%,
       rgba(43, 27, 15, .02) 76%
     ),
-    url("/images/home-fragrances/fragrance-hero.webp") center 50% / cover no-repeat;
+    url("/images/home-fragrances/home-fragrances-hero.webp") center 50% / cover no-repeat;
 }
 
 .fragrance-hero-content {
@@ -330,7 +330,7 @@
 
 .fragrance-signature-image {
   min-height: 190px;
-  background: url("/images/home-fragrances/signature-scents.webp") center / cover no-repeat;
+  background: url("/images/home-fragrances-banner.webp") center / cover no-repeat;
 }
 
 .fragrance-signature-content {

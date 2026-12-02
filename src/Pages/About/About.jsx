@@ -105,15 +105,15 @@ const About = () => {
           </h1>
 
           <h2>
-            Crafting Spaces with
+            Bringing Beauty, Comfort
             <br />
-            Purpose and Personality
+            & Elegance to Every Space
           </h2>
 
           <p>
-            Tesor World is more than a home décor brand.
-            It is a curation of art, craftsmanship and
-            contemporary design for inspired living.
+            Tesor World is a destination for thoughtfully curated home décor,
+            furniture and furnishing solutions that bring beauty, comfort and
+            elegance to every space.
           </p>
 
           <button
@@ -193,10 +193,11 @@ const About = () => {
           </p>
 
           <p>
-            Our collection brings together traditional
-            craftsmanship, modern designs and timeless
-            home accessories to complement different
-            interior styles.
+            Our collection brings together a variety of products that complement
+            different interior styles, from traditional Indian aesthetics to
+            modern and contemporary living. We aim to make home styling easier
+            by offering a diverse selection of products that help customers
+            create spaces they truly love.
           </p>
 
           <div className="about-story-line"></div>
@@ -246,10 +247,9 @@ const About = () => {
           </p>
 
           <p>
-            We bring together traditional craftsmanship,
-            contemporary aesthetics and thoughtfully
-            selected products to help create spaces
-            that feel personal, elegant and inspiring.
+            Our philosophy is simple: a beautiful home is not defined by its
+            size or cost. It is defined by the details, comfort and personal
+            touches that make it yours.
           </p>
 
           <div className="about-philosophy-bottom">
@@ -260,6 +260,26 @@ const About = () => {
 
       </section>
 
+
+      {/* VISION AND MISSION */}
+      <section className="about-values">
+        <div className="about-values-heading" data-reveal="up">
+          <span className="about-eyebrow">OUR VISION & MISSION</span>
+          <h2>What We <em>Strive For</em></h2>
+        </div>
+        <div className="about-values-list">
+          <article className="about-value-item" data-reveal="up">
+            <div className="about-value-icon"><FiAward /></div>
+            <h3>Our Vision</h3>
+            <p>To become a trusted destination for inspiring home décor and furnishing solutions by bringing together exceptional designs, quality products and a delightful customer experience.</p>
+          </article>
+          <article className="about-value-item" data-reveal="up">
+            <div className="about-value-icon"><FiHeart /></div>
+            <h3>Our Mission</h3>
+            <p>To make beautiful living accessible through thoughtfully selected products that enhance the aesthetics and functionality of every space.</p>
+          </article>
+        </div>
+      </section>
 
       {/* VALUES SECTION */}
       <section className="about-values">

@@ -45,6 +45,7 @@ import FAQ from "./Pages/FAQ/FAQ";
 import ShippingPolicy from "./Pages/ShippingPolicy/ShippingPolicy";
 import ReturnsPolicy from "./Pages/ReturnsPolicy/ReturnsPolicy";
 import PrivacyPolicy from "./Pages/PrivacyPolicy/PrivacyPolicy";
+import TermsConditions from "./Pages/TermsConditions";
 
 const App = () => {
   return (
@@ -58,6 +59,7 @@ const App = () => {
           {/* Main Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/our-story" element={<About />} />
           <Route path="/shop" element={<Shop />} />
 
           {/* Category Routes */}
@@ -139,6 +141,7 @@ const App = () => {
   path="/privacy-policy"
   element={<PrivacyPolicy />}
 />
+<Route path="/terms-conditions" element={<TermsConditions />} />
         </Routes>
       </main>
 

@@ -18,44 +18,37 @@ import "./FAQSection.css";
 const faqData = [
   {
     question: "What is Tesor World?",
-    answer:
-      "Tesor World is a premium home and décor brand that brings together beautiful, high quality and thoughtfully curated products to help you create elegant, comfortable and inspiring living spaces.",
+    answer: "Tesor World is a home décor and furnishing destination offering a wide selection of products, including furniture, mandirs, brass idols, curtains, wall décor, paintings and more.",
     icon: <FiBox />,
   },
   {
     question: "What types of products can I purchase?",
-    answer:
-      "You can explore a wide range of home décor, furniture, brass collections, home mandirs, garden décor, wall décor, fragrances, curtains, tableware, wallpapers, paintings, wooden flooring and mattresses.",
+    answer: "You can explore products across various categories, including furniture, home accessories, garden décor, tableware, wall décor and home furnishings.",
     icon: <FiHome />,
   },
   {
     question: "Do you offer customised products?",
-    answer:
-      "Yes, selected products can be customised according to your requirements. Contact our team with your ideas and preferences to discuss the available customisation options.",
+    answer: "Customisation may be available for selected products. Please contact our team to discuss your requirements.",
     icon: <FiPenTool />,
   },
   {
     question: "Do you deliver products across India?",
-    answer:
-      "Yes, we offer delivery across India. International shipping may also be available depending on the product and destination. Please contact our team to confirm delivery availability.",
+    answer: "Yes, Tesor World provides delivery across India and also supports international shipping, subject to product and destination availability.",
     icon: <FiTruck />,
   },
   {
     question: "How can I place an order?",
-    answer:
-      "Browse our collections and choose the products you love. You can contact our team through WhatsApp or email to enquire about product availability, details and placing your order.",
+    answer: "Browse the product collection, select your preferred product and use the available enquiry or WhatsApp option to connect with our team.",
     icon: <FiShoppingCart />,
   },
   {
     question: "How long does delivery take?",
-    answer:
-      "Ready products generally take around 3 to 4 working days for dispatch. Customised products may require approximately 5 to 7 weeks for making and dispatch. Actual timelines can vary depending on the product.",
+    answer: "Ready products generally take 3–4 working days for dispatch. Customised orders may require approximately 5–7 weeks for making and dispatch. Actual timelines may vary.",
     icon: <FiBox />,
   },
   {
     question: "Can interior designers and architects purchase in bulk?",
-    answer:
-      "Absolutely. We welcome bulk enquiries from interior designers, architects and other professionals. Contact our team to discuss your project requirements and product selection.",
+    answer: "Yes. We welcome enquiries from interior designers, architects and businesses looking for products for their projects.",
     icon: <FiUsers />,
   },
 ];

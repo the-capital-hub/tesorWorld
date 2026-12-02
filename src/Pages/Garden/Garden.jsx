@@ -12,12 +12,15 @@ import { Link } from "react-router-dom";
 import productData from "../ProductDetails/productData";
 import "./Garden.css";
 
+
 const products = productData
   .filter((product) => product.category === "Garden")
   .map((product) => ({
     ...product,
     ...product.filters,
+    image: product.images?.[0] || "",
   }));
+
 
 const galleryImages = [
   "/images/garden/gallery/garden-home-1.webp",

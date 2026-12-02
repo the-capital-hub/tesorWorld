@@ -17,12 +17,15 @@ import {
 import "./Contact.css";
 
 const CONTACT = {
-  phone: "+91 XXXXXXXXXX",
-  whatsapp: "91XXXXXXXXXX",
-  email: "care@yourdomain.com",
-  address:
-    "Add your showroom address here, Bengaluru, Karnataka, India",
-  directions: "https://www.google.com/maps",
+  phone: "+91 98860 48525",
+  whatsapp: "919886048525",
+  email: "tesorworld@gmail.com",
+  address: "HSR Layout: #2612, 27th Main Road, 1st Sector, HSR Layout, Bengaluru 560102. HRBR Layout: No. 404, 2nd Floor, CMR Main Road, HRBR Layout, 2nd Block, Sena Vihar, Kalyan Nagar, Bengaluru, Karnataka 560043.",
+  locations: [
+    "#2612, 27th Main Road, 1st Sector, HSR Layout, Bengaluru 560102.",
+    "No. 404, 2nd Floor, CMR Main Road, HRBR Layout, 2nd Block, Sena Vihar, Kalyan Nagar, Bengaluru, Karnataka 560043.",
+  ],
+  directions: "https://www.google.com/maps/search/?api=1&query=TESOR+WORLD+Bengaluru",
   hours: [
     { day: "Monday to Saturday", time: "10:00 AM to 7:00 PM" },
     { day: "Sunday", time: "11:00 AM to 6:00 PM" },
@@ -34,6 +37,7 @@ const initialForm = {
   email: "",
   phone: "",
   enquiryType: "",
+  productCategory: "",
   message: "",
 };
 
@@ -109,6 +113,7 @@ Name: ${form.name}
 Email: ${form.email}
 Phone: ${form.phone}
 Enquiry Type: ${form.enquiryType}
+Product / Category: ${form.productCategory || "Not specified"}
 
 Message:
 ${form.message}
@@ -143,9 +148,9 @@ Thank you.
           <h1>Contact Us</h1>
 
           <p>
-            We'd love to hear from you. Whether you have a question,
-            need product guidance or want to discuss a project,
-            our team is here to help.
+            Whether you are looking for a specific home décor product,
+            need assistance with an order, have a bulk purchase requirement
+            or want to collaborate on an interior project, our team is happy to assist you.
           </p>
         </div>
       </section>
@@ -245,21 +250,14 @@ Thank you.
                     <option value="Product Enquiry">
                       Product Enquiry
                     </option>
-                    <option value="Customisation">
-                      Customisation
-                    </option>
-                    <option value="Interior Design Project">
-                      Interior Design Project
-                    </option>
-                    <option value="Bulk Order">
-                      Bulk Order
-                    </option>
+                    <option value="Bulk Order">Bulk Order</option>
+                    <option value="Interior Designer / Architect Partnership">Interior Designer / Architect Partnership</option>
+                    <option value="Customisation Request">Customisation Request</option>
+                    <option value="Product / Category Enquiry">Product / Category Enquiry</option>
                     <option value="Order Support">
                       Order Support
                     </option>
-                    <option value="Other">
-                      Other
-                    </option>
+                    <option value="General Enquiry">General Enquiry</option>
                   </select>
 
                   {errors.enquiryType && (
@@ -267,6 +265,18 @@ Thank you.
                   )}
                 </div>
 
+              </div>
+
+              <div className="tw-contact-field">
+                <label htmlFor="contact-category">Product / Category Interested In</label>
+                <input
+                  id="contact-category"
+                  type="text"
+                  name="productCategory"
+                  placeholder="Enter a product or category"
+                  value={form.productCategory}
+                  onChange={handleChange}
+                />
               </div>
 
               <div className="tw-contact-field tw-contact-message">
@@ -325,6 +335,8 @@ Thank you.
                   <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>
                     {CONTACT.phone}
                   </a>
+                  <p>+91 70191 69956</p>
+                  <p>+91 88614 99007</p>
                 </div>
               </div>
 
@@ -368,8 +380,9 @@ Thank you.
                 </div>
 
                 <div>
-                  <h3>Visit Our Experience Studio</h3>
-                  <p>{CONTACT.address}</p>
+                  <h3>Visit Our Bengaluru Locations</h3>
+                  <p><strong>HSR Layout:</strong> {CONTACT.locations[0]}</p>
+                  <p><strong>HRBR Layout:</strong> {CONTACT.locations[1]}</p>
                 </div>
               </div>
 
